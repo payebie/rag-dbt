@@ -1,0 +1,274 @@
+# Jeu d'évaluation : questions annotées à la main à partir de la documentation du package dbt_stripe
+# (commit 348c8954). Chaque question existe en français (usage réel) et en anglais (langue du corpus),
+# pour mesurer l'écart dû à la langue.
+#
+# relevant  : identifiants de chunks qui contiennent la réponse (motifs glob acceptés). Une question est
+#             « trouvée » si au moins un de ces chunks est dans les k premiers résultats.
+# reference : réponse attendue, utilisée par le juge LLM (optionnel).
+# answerable: false = la documentation ne contient pas la réponse ; le système doit s'abstenir.
+
+- id: def-01
+  category: definition
+  question_fr: Que représente la colonne balance_transaction_net dans stripe__balance_transactions ?
+  question_en: What does balance_transaction_net represent in stripe__balance_transactions?
+  relevant: [column:stripe__balance_transactions.balance_transaction_net]
+  reference: Le montant net de la transaction, c'est-à-dire le montant brut moins les frais, remboursements et litiges.
+
+- id: def-02
+  category: definition
+  question_fr: Dans quelle unité monétaire sont exprimés les montants du package ?
+  question_en: In which currency unit are amounts expressed in this package?
+  relevant: ["column:*amount*", "column:*net", "column:*fee*", "column:*mrr*"]
+  reference: Par défaut dans la plus petite unité monétaire (les centimes) ; dans l'unité principale (divisée par 100) si la variable stripe__convert_values est activée.
+
+- id: def-03
+  category: definition
+  question_fr: Quelles sont les valeurs possibles du statut d'un payout ?
+  question_en: What are the possible values of a payout status?
+  relevant: ["column:*.payout_status", "column:stg_stripe__payout.status", "source_column:stripe.payout.status"]
+  reference: paid, pending, in_transit, canceled ou failed.
+
+- id: def-04
+  category: definition
+  question_fr: Que signifie un solde client négatif dans stripe__customer_overview ?
+  question_en: What does a negative customer balance mean in stripe__customer_overview?
+  relevant: [column:stripe__customer_overview.customer_balance, column:stripe__customer_overview.account_balance]
+  reference: Le client dispose d'un crédit qui sera appliqué à sa prochaine facture.
+
+- id: def-05
+  category: definition
+  question_fr: Comment est calculé daily_end_balance_amount ?
+  question_en: How is daily_end_balance_amount calculated?
+  relevant: [column:stripe__daily_overview.daily_end_balance_amount]
+  reference: daily_net_activity_amount plus total_daily_gross_payout_amount.
+
+- id: def-06
+  category: definition
+  question_fr: Que mesure la colonne total_daily_payout_fee_amount ?
+  question_en: What does total_daily_payout_fee_amount measure?
+  relevant: [column:stripe__daily_overview.total_daily_payout_fee_amount]
+  reference: Le total des frais lorsque le type de transaction est payout ou transfer.
+
+- id: def-07
+  category: definition
+  question_fr: Quels statuts un abonnement peut-il avoir ?
+  question_en: Which statuses can a subscription have?
+  relevant: [column:stripe__subscription_details.status, column:stripe__subscription_item_mrr_report.subscription_status, "column:stg_stripe__subscription.status"]
+  reference: incomplete, incomplete_expired, trialing, active, past_due, canceled ou unpaid.
+
+- id: def-08
+  category: definition
+  question_fr: Quelle différence entre month_contract_mrr et month_billed_mrr ?
+  question_en: What is the difference between month_contract_mrr and month_billed_mrr?
+  relevant: [column:stripe__subscription_item_mrr_report.month_contract_mrr, column:stripe__subscription_item_mrr_report.month_billed_mrr]
+  reference: month_contract_mrr est le MRR contractuel avant remises ; month_billed_mrr est le MRR net après remises (month_contract_mrr moins month_discount_applied).
+
+- id: def-09
+  category: definition
+  question_fr: Quelles catégories de variation du MRR le rapport mensuel distingue-t-il ?
+  question_en: Which MRR movement categories does the monthly report distinguish?
+  relevant: [model:stripe__subscription_item_mrr_report, "column:stripe__subscription_item_mrr_report.*mrr_type"]
+  reference: new, expansion, contraction, churned, reactivation et unchanged.
+
+- id: def-10
+  category: definition
+  question_fr: Si un paiement est remboursé partiellement, que vaut charge_is_refunded ?
+  question_en: If a charge is partially refunded, what is the value of charge_is_refunded?
+  relevant: [column:stripe__invoice_details.charge_is_refunded]
+  reference: false ; la colonne ne vaut true qu'en cas de remboursement total.
+
+- id: def-11
+  category: definition
+  question_fr: Quelles raisons de remboursement peuvent apparaître ?
+  question_en: Which refund reasons can appear?
+  relevant: ["column:*.refund_reason", "column:stg_stripe__refund.reason", "source_column:stripe.refund.reason"]
+  reference: duplicate, fraudulent ou requested_by_customer (fournies par l'utilisateur), ou expired_uncaptured_charge (générée par Stripe).
+
+- id: def-12
+  category: definition
+  question_fr: Que compte dispute_count et que faire s'il est supérieur à 1 ?
+  question_en: What does dispute_count count and what should I do if it is greater than 1?
+  relevant: [column:stripe__balance_transactions.dispute_count]
+  reference: Le nombre de litiges ouverts sur la transaction ; au-delà de 1, joindre les données dispute pour le détail de chaque litige.
+
+- id: def-13
+  category: definition
+  question_fr: Que signifie payout_is_automatic ?
+  question_en: What does payout_is_automatic mean?
+  relevant: [column:stripe__balance_transactions.payout_is_automatic, "column:stg_stripe__payout.is_automatic"]
+  reference: Vrai si le payout a été créé par un calendrier de versement automatique, faux s'il a été demandé manuellement.
+
+- id: def-14
+  category: definition
+  question_fr: À quoi sert la colonne source_relation ?
+  question_en: What is the source_relation column for?
+  relevant: ["column:*.source_relation"]
+  reference: Elle indique la source d'où vient la donnée (schéma ou base) quand plusieurs sources sont unies avec union_schemas ou union_databases ; sinon c'est une chaîne vide.
+
+- id: def-15
+  category: definition
+  question_fr: La date d'arrivée prévue d'un payout tient-elle compte des week-ends ?
+  question_en: Does the expected payout arrival date account for weekends?
+  relevant: [column:stripe__payout_itemized_3.payout_expected_arrival_date, column:stripe__balance_transactions.payout_arrival_date_at, "column:stg_stripe__payout.arrival_date_at"]
+  reference: Oui, elle tient compte des délais comme les week-ends et les jours fériés bancaires.
+
+- id: def-16
+  category: definition
+  question_fr: Que signifie is_cancel_at_period_end sur un abonnement ?
+  question_en: What does is_cancel_at_period_end mean on a subscription?
+  relevant: [column:stripe__subscription_details.is_cancel_at_period_end, "column:stg_stripe__subscription.is_cancel_at_period_end"]
+  reference: L'abonnement a été annulé avec effet à la fin de la période en cours ; il reste actif jusqu'à cette date.
+
+- id: def-17
+  category: definition
+  question_fr: Comment la remise est-elle répartie dans month_discount_applied ?
+  question_en: How is the discount allocated in month_discount_applied?
+  relevant: [column:stripe__subscription_item_mrr_report.month_discount_applied]
+  reference: Proportionnellement à la part de l'article dans le MRR contractuel total de l'abonnement.
+
+- id: grain-01
+  category: grain
+  question_fr: Que représente une ligne de stripe__daily_overview ?
+  question_en: What does one row of stripe__daily_overview represent?
+  relevant: [model:stripe__daily_overview]
+  reference: Pour un compte et un jour, le résumé des totaux quotidiens et cumulés par type de transaction (soldes, paiements, remboursements, payouts, autres).
+
+- id: grain-02
+  category: grain
+  question_fr: Quelle est la granularité de stripe__subscription_item_mrr_report ?
+  question_en: What is the grain of stripe__subscription_item_mrr_report?
+  relevant: [model:stripe__subscription_item_mrr_report]
+  reference: Un article d'abonnement pour un mois donné.
+
+- id: grain-03
+  category: grain
+  question_fr: Que représente une ligne de stripe__invoice_line_item_details ?
+  question_en: What does one row of stripe__invoice_line_item_details represent?
+  relevant: [model:stripe__invoice_line_item_details]
+  reference: Une ligne de facture, enrichie avec la facture, le paiement, le client, l'abonnement et le prix.
+
+- id: grain-04
+  category: grain
+  question_fr: Que représente une ligne du rapport de rapprochement du solde de fin, itemized 4 ?
+  question_en: What does one row of the ending balance reconciliation itemized 4 report represent?
+  relevant: [model:stripe__ending_balance_reconciliation_itemized_4]
+  reference: Un payout automatique, avec les détails associés (client, livraison, carte, abonnement).
+
+- id: grain-05
+  category: grain
+  question_fr: À quoi sert le modèle int_stripe__date_spine ?
+  question_en: What is int_stripe__date_spine for?
+  relevant: [model:int_stripe__date_spine]
+  reference: Chaque ligne représente un jour de chaque année calendaire (calendrier de référence).
+
+- id: grain-06
+  category: grain
+  question_fr: Quel modèle donne une vue par client avec des indicateurs sur ses transactions ?
+  question_en: Which model gives a per-customer view with transaction metrics?
+  relevant: [model:stripe__customer_overview]
+  reference: stripe__customer_overview, où chaque ligne est un client enrichi de métriques sur ses transactions.
+
+- id: test-01
+  category: test
+  question_fr: Quelle clé d'unicité est testée sur stripe__invoice_line_item_details ?
+  question_en: Which uniqueness key is tested on stripe__invoice_line_item_details?
+  relevant: [model:stripe__invoice_line_item_details]
+  reference: La combinaison source_relation, invoice_line_item_id et invoice_id.
+
+- id: test-02
+  category: test
+  question_fr: Quel test garantit l'unicité des lignes de stripe__daily_overview ?
+  question_en: Which test ensures row uniqueness in stripe__daily_overview?
+  relevant: [model:stripe__daily_overview]
+  reference: unique_combination_of_columns sur source_relation, account_id et date_day.
+
+- id: test-03
+  category: test
+  question_fr: Pourquoi invoice_line_item_id ne suffit-il pas à identifier une ligne de facture ?
+  question_en: Why is invoice_line_item_id not enough to identify an invoice line?
+  relevant: [column:stripe__invoice_line_item_details.invoice_line_item_id]
+  reference: Le même article peut apparaître sur plusieurs factures, donc l'identifiant peut se répéter.
+
+- id: test-04
+  category: test
+  question_fr: Quel test porte sur balance_transaction_id dans stg_stripe__balance_transaction ?
+  question_en: Which test applies to balance_transaction_id in stg_stripe__balance_transaction?
+  relevant: [column:stg_stripe__balance_transaction.balance_transaction_id, model:stg_stripe__balance_transaction]
+  reference: Un test not_null (et l'unicité de la combinaison source_relation, balance_transaction_id au niveau du modèle).
+
+- id: lin-01
+  category: lineage
+  question_fr: De quel modèle dépend directement stripe__daily_overview ?
+  question_en: Which model does stripe__daily_overview directly depend on?
+  relevant: [lineage:stripe__daily_overview]
+  reference: int_stripe__account_partitions.
+
+- id: lin-02
+  category: lineage
+  question_fr: Quels modèles utilisent directement stripe__balance_transactions ?
+  question_en: Which models directly use stripe__balance_transactions?
+  relevant: [lineage:stripe__balance_transactions]
+  reference: int_stripe__account_daily, int_stripe__date_spine, stripe__activity_itemized_2, stripe__balance_change_from_activity_itemized_3, stripe__customer_overview, stripe__ending_balance_reconciliation_itemized_4 et stripe__payout_itemized_3.
+
+- id: lin-03
+  category: lineage
+  question_fr: Quelles tables sources brutes alimentent stripe__invoice_details ?
+  question_en: Which raw source tables feed stripe__invoice_details?
+  relevant: [lineage:stripe__invoice_details]
+  reference: charge, customer, invoice, invoice_line_item, price ou plan, subscription ou subscription_history.
+
+- id: lin-04
+  category: lineage
+  question_fr: Quel modèle lit la table source stripe.payout ?
+  question_en: Which model reads the stripe.payout source table?
+  relevant: [source:stripe.payout, lineage:stg_stripe__payout]
+  reference: stg_stripe__payout.
+
+- id: lin-05
+  category: lineage
+  question_fr: Si je modifie stg_stripe__charge, quels modèles sont directement impactés ?
+  question_en: If I change stg_stripe__charge, which models are directly impacted?
+  relevant: [lineage:stg_stripe__charge]
+  reference: int_stripe__incomplete_charges, stripe__balance_transactions, stripe__invoice_details, stripe__line_item_enhanced et stripe__subscription_details.
+
+- id: src-01
+  category: source
+  question_fr: Que contient la table source balance_transaction ?
+  question_en: What does the balance_transaction source table contain?
+  relevant: [source:stripe.balance_transaction]
+  reference: Les mouvements de fonds du compte Stripe, créés pour chaque transaction qui entre dans le solde ou en sort.
+
+- id: src-02
+  category: source
+  question_fr: Dans la table source balance_transaction, quel champ indique si les fonds sont déjà disponibles ?
+  question_en: In the balance_transaction source table, which field tells whether funds are available yet?
+  relevant: [source_column:stripe.balance_transaction.status]
+  reference: status, qui vaut available ou pending.
+
+- id: out-01
+  category: unanswerable
+  answerable: false
+  question_fr: Quel est le taux de commission de Stripe en France ?
+  question_en: What is Stripe's commission rate in France?
+  relevant: []
+
+- id: out-02
+  category: unanswerable
+  answerable: false
+  question_fr: Qui est le propriétaire métier du modèle stripe__daily_overview ?
+  question_en: Who is the business owner of stripe__daily_overview?
+  relevant: []
+
+- id: out-03
+  category: unanswerable
+  answerable: false
+  question_fr: Combien de lignes contient stripe__balance_transactions en production ?
+  question_en: How many rows does stripe__balance_transactions contain in production?
+  relevant: []
+
+- id: out-04
+  category: unanswerable
+  answerable: false
+  question_fr: Comment connecter ce projet à Salesforce ?
+  question_en: How do I connect this project to Salesforce?
+  relevant: []

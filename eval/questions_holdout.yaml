@@ -1,0 +1,115 @@
+# Jeu de contrôle : écrit APRÈS le gel du code de recherche (liaison d'identifiants, glossaire, tokenisation)
+# et jamais utilisé pour régler le système. Il porte sur d'autres modèles et colonnes que le jeu principal.
+# Ses scores donnent une estimation plus honnête de la généralisation.
+
+- id: h-01
+  category: definition
+  question_fr: Qu'est-ce qu'un avoir (credit note) dans ce package ?
+  question_en: What is a credit note in this package?
+  relevant: [model:stg_stripe__credit_note, source:stripe.credit_note]
+  reference: Un document qui réduit le montant dû sur une facture ; c'est le seul moyen d'ajuster une facture finalisée sans l'annuler et la recréer.
+
+- id: h-02
+  category: definition
+  question_fr: Pour quelles raisons un avoir peut-il être émis ?
+  question_en: For which reasons can a credit note be issued?
+  relevant: ["column:stg_stripe__credit_note.credit_note_reason", "source_column:stripe.credit_note.reason"]
+  reference: duplicate, fraudulent, order_change ou product_unsatisfactory.
+
+- id: h-03
+  category: definition
+  question_fr: Quelle différence entre un avoir pre_payment et post_payment ?
+  question_en: What is the difference between a pre_payment and a post_payment credit note?
+  relevant: ["column:stg_stripe__credit_note.credit_note_type", "source_column:stripe.credit_note.type"]
+  reference: pre_payment est émis quand la facture est encore ouverte ; post_payment est émis après le paiement de la facture.
+
+- id: h-04
+  category: definition
+  question_fr: Quelles durées un coupon peut-il avoir ?
+  question_en: Which durations can a coupon have?
+  relevant: ["column:stg_stripe__coupon.duration", "source_column:stripe.coupon.duration"]
+  reference: forever, once ou repeating.
+
+- id: h-05
+  category: definition
+  question_fr: Que vaut duration_in_months pour un coupon permanent ?
+  question_en: What is duration_in_months for a forever coupon?
+  relevant: ["column:stg_stripe__coupon.duration_in_months", "source_column:stripe.coupon.duration_in_months"]
+  reference: null.
+
+- id: h-06
+  category: definition
+  question_fr: Quels types de frais une transaction peut-elle porter ?
+  question_en: Which fee types can a balance transaction carry?
+  relevant: ["column:stg_stripe__fee.type", "source_column:stripe.fee.type"]
+  reference: application_fee, stripe_fee ou tax.
+
+- id: h-07
+  category: definition
+  question_fr: Quels statuts peut prendre un PaymentIntent ?
+  question_en: Which statuses can a PaymentIntent take?
+  relevant: ["column:stg_stripe__payment_intent.status", "source_column:stripe.payment_intent.status"]
+  reference: requires_payment_method, requires_confirmation, requires_action, processing, requires_capture, canceled ou succeeded.
+
+- id: h-08
+  category: definition
+  question_fr: Quels types de financement de carte sont possibles ?
+  question_en: Which card funding types are possible?
+  relevant: ["column:stg_stripe__card.funding", "source_column:stripe.card.funding"]
+  reference: credit, debit, prepaid ou unknown.
+
+- id: h-09
+  category: definition
+  question_fr: Quand days_until_due est-il nul pour un abonnement ?
+  question_en: When is days_until_due null for a subscription?
+  relevant: ["column:stripe__subscription_details.days_until_due", "column:stg_stripe__subscription.days_until_due", "source_column:stripe.subscription*.days_until_due"]
+  reference: Quand le mode de recouvrement est charge_automatically.
+
+- id: h-10
+  category: definition
+  question_fr: Que signifie is_delinquent pour un client ?
+  question_en: What does is_delinquent mean for a customer?
+  relevant: ["column:stripe__customer_overview.is_delinquent", "column:stg_stripe__customer.is_delinquent", "source_column:stripe.customer.delinquent"]
+  reference: Le client est en défaut de paiement, par exemple quand le dernier paiement automatique de sa dernière facture a échoué.
+
+- id: h-11
+  category: definition
+  question_fr: Que contient la colonne subtotal d'une facture ?
+  question_en: What does the invoice subtotal column contain?
+  relevant: ["column:stg_stripe__invoice.subtotal", "source_column:stripe.invoice.subtotal", "column:stripe__invoice_details.subtotal", "column:stripe__invoice_line_item_details.invoice_subtotal"]
+  reference: Le total des abonnements, articles et prorata de la facture avant remise et taxe.
+
+- id: h-12
+  category: grain
+  question_fr: Quel modèle reproduit le rapport d'activité détaillé de Stripe ?
+  question_en: Which model reproduces Stripe's itemized activity report?
+  relevant: [model:stripe__activity_itemized_2]
+  reference: stripe__activity_itemized_2, où chaque ligne est une transaction de solde avec ses détails (client, paiement, remboursement, frais, facture).
+
+- id: h-13
+  category: test
+  question_fr: Quelle combinaison de colonnes est unique dans stg_stripe__discount ?
+  question_en: Which column combination is unique in stg_stripe__discount?
+  relevant: [model:stg_stripe__discount]
+  reference: source_relation, discount_id, type et type_id.
+
+- id: h-14
+  category: lineage
+  question_fr: Quels modèles dépendent directement de stg_stripe__subscription ?
+  question_en: Which models directly depend on stg_stripe__subscription?
+  relevant: [lineage:stg_stripe__subscription]
+  reference: Les modèles listés comme utilisateurs directs dans le lignage de stg_stripe__subscription.
+
+- id: h-15
+  category: unanswerable
+  answerable: false
+  question_fr: Quel est le délai moyen de versement des payouts en Allemagne ?
+  question_en: What is the average payout delay in Germany?
+  relevant: []
+
+- id: h-16
+  category: unanswerable
+  answerable: false
+  question_fr: Quel entrepôt de données Fivetran recommande-t-il pour ce package ?
+  question_en: Which data warehouse does Fivetran recommend for this package?
+  relevant: []
