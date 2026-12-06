@@ -88,7 +88,7 @@ Python 3.10 ou plus récent.
 pip install -e ".[dev,api,ui]"
 python -m ragdbt fetch          # clone fivetran/dbt_stripe au commit figé 348c8954
 python -m ragdbt index          # 1 551 chunks dans data/chunks.jsonl
-pytest -q                       # 17 tests, sans clé ni réseau
+pytest -q                       # 18 tests, sans clé ni réseau
 python -m ragdbt eval-retrieval # mesures de recherche, sans clé
 ```
 

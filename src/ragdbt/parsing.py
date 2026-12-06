@@ -98,6 +98,11 @@ def _columns(node: dict, docs: dict[str, str]) -> list[Column]:
             for c in node.get("columns") or [] if c.get("name")]
 
 
+def _is_tmp(sql_path: Path, models_dir: Path) -> bool:
+    """Modèle technique du dossier models/**/tmp (chemin relatif : indépendant de l'emplacement du dépôt)."""
+    return "tmp" in sql_path.relative_to(models_dir).parts[:-1]
+
+
 def _layer(sql_path: Path, models_dir: Path) -> str:
     parts = sql_path.relative_to(models_dir).parts
     if len(parts) == 1:
@@ -140,7 +145,7 @@ def load_project(root: str | Path) -> DbtProject:
 
     # Modèles présents en SQL mais non documentés (hors modèles techniques *_tmp)
     for name, sql in sql_files.items():
-        if name not in models and "/tmp/" not in str(sql).replace("\\", "/"):
+        if name not in models and not _is_tmp(sql, models_dir):
             models[name] = Model(name=name, path="", sql_path=str(sql.relative_to(root)),
                                  layer=_layer(sql, models_dir))
 
@@ -174,7 +179,7 @@ def _lineage(sql_files: dict[str, Path], project_conf: dict, models_dir: Path) -
             ups.add(var_to_source.get(ident, f"source:{project_conf.get('name', 'src')}.{ident}"))
         upstream[name] = ups - {name}
 
-    tmp = {n for n, p in sql_files.items() if "/tmp/" in str(p).replace("\\", "/")}
+    tmp = {n for n, p in sql_files.items() if _is_tmp(p, models_dir)}
     edges: set[tuple[str, str]] = set()
     for name, ups in upstream.items():
         if name in tmp:
