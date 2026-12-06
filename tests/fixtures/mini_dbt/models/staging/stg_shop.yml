@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: stg_shop__order
+    description: Each record represents an order.
+    columns:
+      - name: order_id
+        description: Order identifier.
+        data_tests:
+          - not_null
+          - unique
+      - name: amount
+        description: Order amount. "{{ doc('cents') }}"
+  - name: stg_shop__customer
+    description: Each record represents a customer.

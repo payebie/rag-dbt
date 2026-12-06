@@ -1,0 +1,21 @@
+version: 2
+models:
+  - name: int_shop__orders_enriched
+    description: Each record represents an order joined to its customer.
+  - name: shop__customer_revenue
+    description: Each record represents a customer with total revenue.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - source_relation
+              - customer_id
+    columns:
+      - name: revenue
+        description: Total order amount for the customer. "{{ doc('cents') }}"
+      - name: status
+        description: Customer status.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['active', 'churned']

@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests app
+      - run: pytest -q
+      - name: Évaluation de la recherche (sans clé API)
+        run: |
+          python -m ragdbt fetch
+          python -m ragdbt index
+          python -m ragdbt eval-retrieval >> "$GITHUB_STEP_SUMMARY"
+          python -m ragdbt eval-retrieval --questions eval/questions_holdout.yaml >> "$GITHUB_STEP_SUMMARY"

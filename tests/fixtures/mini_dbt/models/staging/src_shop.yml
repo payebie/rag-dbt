@@ -1,0 +1,15 @@
+version: 2
+sources:
+  - name: shop
+    tables:
+      - name: order
+        description: Raw orders exported from the shop.
+        columns:
+          - name: id
+            description: Order identifier.
+          - name: amount
+            description: 'Order amount. {{ doc("cents") }}'
+      - name: customer
+        description: Raw customers.
+      - name: customer_history
+        description: Historical customer snapshots.
