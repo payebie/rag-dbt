@@ -150,8 +150,8 @@
     "rank": 1,
     "top3": [
      "column:stripe__line_item_enhanced.source_relation",
-     "column:stripe__payout_itemized_3.source_relation",
-     "column:stripe__invoice_details.source_relation"
+     "column:stripe__customer_overview.source_relation",
+     "column:stg_stripe__product.source_relation"
     ]
    },
    {
@@ -190,8 +190,8 @@
     "rank": null,
     "top3": [
      "column:stripe__daily_overview.total_daily_failed_charge_count",
-     "column:stripe__daily_overview.date_month",
-     "column:stripe__daily_overview.date_week"
+     "column:stripe__daily_overview.date_year",
+     "column:stripe__daily_overview.date_month"
     ]
    },
    {
@@ -200,7 +200,7 @@
     "rank": null,
     "top3": [
      "column:stripe__subscription_item_mrr_report.subscription_item_id",
-     "column:stripe__subscription_item_mrr_report.subscription_id",
+     "column:stripe__subscription_item_mrr_report.subscription_year",
      "column:stripe__subscription_item_mrr_report.subscription_month"
     ]
    },
@@ -260,8 +260,8 @@
     "rank": null,
     "top3": [
      "column:stripe__daily_overview.total_daily_failed_charge_count",
-     "column:stripe__daily_overview.date_week",
-     "column:stripe__daily_overview.date_year"
+     "column:stripe__daily_overview.date_year",
+     "column:stripe__daily_overview.date_week"
     ]
    },
    {
@@ -289,9 +289,9 @@
     "category": "lineage",
     "rank": null,
     "top3": [
-     "column:stripe__daily_overview.date_week",
      "column:stripe__daily_overview.date_month",
-     "column:stripe__daily_overview.date_year"
+     "column:stripe__daily_overview.date_year",
+     "column:stripe__daily_overview.date_week"
     ]
    },
    {
@@ -341,7 +341,7 @@
     "top3": [
      "source:stripe.payout_balance_transaction",
      "source_column:stripe.balance_transaction.source",
-     "source_column:stripe.balance_transaction.amount"
+     "source_column:stripe.balance_transaction.fee"
     ]
    },
    {
@@ -454,7 +454,7 @@
     "top3": [
      "column:stripe__subscription_item_mrr_report.contract_mrr_type",
      "column:stripe__subscription_item_mrr_report.currency",
-     "column:stripe__subscription_item_mrr_report.subscription_month"
+     "column:stripe__subscription_item_mrr_report.subscription_id"
     ]
    },
    {
@@ -499,8 +499,8 @@
     "rank": 1,
     "top3": [
      "column:stripe__line_item_enhanced.source_relation",
-     "column:stg_stripe__coupon.source_relation",
-     "column:stripe__subscription_details.source_relation"
+     "column:stripe__customer_overview.source_relation",
+     "column:stripe__daily_overview.source_relation"
     ]
    },
    {
@@ -539,8 +539,8 @@
     "rank": null,
     "top3": [
      "column:stripe__daily_overview.total_daily_failed_charge_count",
-     "column:stripe__daily_overview.date_week",
-     "column:stripe__daily_overview.date_month"
+     "column:stripe__daily_overview.date_month",
+     "column:stripe__daily_overview.date_week"
     ]
    },
    {
@@ -549,7 +549,7 @@
     "rank": null,
     "top3": [
      "column:stripe__subscription_item_mrr_report.subscription_item_id",
-     "column:stripe__subscription_item_mrr_report.subscription_id",
+     "column:stripe__subscription_item_mrr_report.subscription_year",
      "column:stripe__subscription_item_mrr_report.subscription_month"
     ]
    },
@@ -588,8 +588,8 @@
     "category": "grain",
     "rank": null,
     "top3": [
-     "column:stripe__balance_transactions.balance_transaction_created_at",
      "column:stripe__balance_transactions.balance_transaction_id",
+     "column:stripe__balance_transactions.balance_transaction_created_at",
      "column:stripe__balance_transactions.balance_transaction_fee"
     ]
    },
@@ -609,8 +609,8 @@
     "rank": null,
     "top3": [
      "column:stripe__daily_overview.total_daily_failed_charge_count",
-     "column:stripe__daily_overview.date_week",
-     "column:stripe__daily_overview.date_year"
+     "column:stripe__daily_overview.date_year",
+     "column:stripe__daily_overview.date_week"
     ]
    },
    {
@@ -639,8 +639,8 @@
     "rank": null,
     "top3": [
      "column:stripe__daily_overview.total_daily_failed_charge_count",
-     "column:stripe__daily_overview.date_week",
-     "column:stripe__daily_overview.date_month"
+     "column:stripe__daily_overview.date_month",
+     "column:stripe__daily_overview.date_week"
     ]
    },
    {
@@ -648,8 +648,8 @@
     "category": "lineage",
     "rank": null,
     "top3": [
-     "column:stripe__balance_transactions.balance_transaction_created_at",
      "column:stripe__balance_transactions.balance_transaction_id",
+     "column:stripe__balance_transactions.balance_transaction_created_at",
      "column:stripe__balance_transactions.balance_transaction_fee"
     ]
    },
@@ -803,7 +803,7 @@
     "top3": [
      "column:stripe__subscription_item_mrr_report.contract_mrr_type",
      "column:stripe__subscription_item_mrr_report.currency",
-     "column:stripe__subscription_item_mrr_report.subscription_month"
+     "column:stripe__subscription_item_mrr_report.subscription_id"
     ]
    },
    {
@@ -847,8 +847,8 @@
     "category": "definition",
     "rank": 1,
     "top3": [
+     "column:stg_stripe__card.source_relation",
      "column:stg_stripe__coupon.source_relation",
-     "column:stg_stripe__charge.source_relation",
      "column:stg_stripe__account.source_relation"
     ]
    },
@@ -937,8 +937,8 @@
     "category": "grain",
     "rank": null,
     "top3": [
-     "column:stripe__balance_transactions.balance_transaction_created_at",
      "column:stripe__balance_transactions.balance_transaction_id",
+     "column:stripe__balance_transactions.balance_transaction_created_at",
      "column:stripe__balance_transactions.balance_transaction_fee"
     ]
    },
@@ -997,9 +997,9 @@
     "category": "lineage",
     "rank": 4,
     "top3": [
-     "column:stripe__balance_transactions.balance_transaction_created_at",
+     "column:stripe__balance_transactions.balance_transaction_id",
      "model:stripe__balance_transactions",
-     "column:stripe__balance_transactions.balance_transaction_id"
+     "column:stripe__balance_transactions.balance_transaction_created_at"
     ]
    },
    {
@@ -1204,8 +1204,8 @@
     "category": "definition",
     "rank": 1,
     "top3": [
+     "column:stg_stripe__card.source_relation",
      "column:stg_stripe__coupon.source_relation",
-     "column:stg_stripe__charge.source_relation",
      "column:stg_stripe__account.source_relation"
     ]
    },
@@ -1274,8 +1274,8 @@
     "category": "grain",
     "rank": null,
     "top3": [
-     "column:stripe__ending_balance_reconciliation_itemized_4.source_id",
      "column:stripe__ending_balance_reconciliation_itemized_4.card_brand",
+     "column:stripe__ending_balance_reconciliation_itemized_4.source_id",
      "column:stripe__ending_balance_reconciliation_itemized_4.description"
     ]
    },
@@ -1294,9 +1294,9 @@
     "category": "grain",
     "rank": null,
     "top3": [
-     "column:stripe__balance_transactions.balance_transaction_created_at",
+     "column:stripe__balance_transactions.balance_transaction_id",
      "column:stripe__balance_transactions.customer_id",
-     "column:stripe__balance_transactions.balance_transaction_id"
+     "column:stripe__balance_transactions.balance_transaction_created_at"
     ]
    },
    {
@@ -1356,7 +1356,7 @@
     "top3": [
      "model:stripe__balance_transactions",
      "lineage:stripe__balance_transactions",
-     "column:stripe__balance_transactions.balance_transaction_created_at"
+     "column:stripe__balance_transactions.balance_transaction_id"
     ]
    },
    {
@@ -1407,6 +1407,1077 @@
      "source:stripe.balance_transaction",
      "column:stg_stripe__dispute.balance_transaction",
      "source_column:stripe.balance_transaction.available_on"
+    ]
+   }
+  ]
+ },
+ "Embeddings e5 seuls": {
+  "n": 34,
+  "hit@1": 0.412,
+  "hit@3": 0.559,
+  "hit@5": 0.588,
+  "hit@8": 0.618,
+  "mrr@10": 0.487,
+  "hit@5_by_category": {
+   "definition": 1.0,
+   "grain": 0.167,
+   "test": 0.25,
+   "lineage": 0.0,
+   "source": 0.5
+  },
+  "per_question": [
+   {
+    "id": "def-01",
+    "category": "definition",
+    "rank": 2,
+    "top3": [
+     "source_column:stripe.balance_transaction.net",
+     "column:stripe__balance_transactions.balance_transaction_net",
+     "column:stripe__balance_transactions.balance_transaction_description"
+    ]
+   },
+   {
+    "id": "def-02",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__subscription_details.total_amount_paid",
+     "column:stg_stripe__invoice.post_payment_credit_notes_amount",
+     "column:stripe__subscription_details.total_amount_billed"
+    ]
+   },
+   {
+    "id": "def-03",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__payout.status",
+     "column:stripe__balance_transactions.payout_status",
+     "column:stripe__balance_transactions.payout_id"
+    ]
+   },
+   {
+    "id": "def-04",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__customer_overview.customer_balance",
+     "column:stripe__customer_overview.account_balance",
+     "lineage:stripe__customer_overview"
+    ]
+   },
+   {
+    "id": "def-05",
+    "category": "definition",
+    "rank": 2,
+    "top3": [
+     "column:stripe__daily_overview.rolling_daily_end_balance_amount",
+     "column:stripe__daily_overview.daily_end_balance_amount",
+     "column:stripe__daily_overview.total_daily_adjustments_count"
+    ]
+   },
+   {
+    "id": "def-06",
+    "category": "definition",
+    "rank": 4,
+    "top3": [
+     "column:stripe__daily_overview.rolling_total_daily_payout_fee_amount",
+     "column:stripe__daily_overview.rolling_total_daily_payouts_count",
+     "column:stripe__daily_overview.total_daily_payouts_count"
+    ]
+   },
+   {
+    "id": "def-07",
+    "category": "definition",
+    "rank": 3,
+    "top3": [
+     "column:stripe__line_item_enhanced.subscription_status",
+     "column:stg_stripe__subscription.customer_id",
+     "column:stg_stripe__subscription.status"
+    ]
+   },
+   {
+    "id": "def-08",
+    "category": "definition",
+    "rank": 3,
+    "top3": [
+     "column:stripe__subscription_item_mrr_report.contract_mrr_type",
+     "model:stripe__subscription_item_mrr_report",
+     "column:stripe__subscription_item_mrr_report.month_billed_mrr"
+    ]
+   },
+   {
+    "id": "def-09",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__subscription_item_mrr_report.contract_mrr_type",
+     "model:stripe__subscription_item_mrr_report",
+     "column:stripe__subscription_item_mrr_report.subscription_month"
+    ]
+   },
+   {
+    "id": "def-10",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__invoice_details.charge_is_refunded",
+     "source_column:stripe.charge.refunded",
+     "column:stg_stripe__charge.is_refunded"
+    ]
+   },
+   {
+    "id": "def-11",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__balance_transactions.refund_reason",
+     "source_column:stripe.refund.reason",
+     "column:stg_stripe__refund.reason"
+    ]
+   },
+   {
+    "id": "def-12",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__balance_transactions.dispute_count",
+     "column:stripe__balance_transactions.latest_dispute_amount_won",
+     "column:stripe__balance_transactions.latest_dispute_amount_needs_response"
+    ]
+   },
+   {
+    "id": "def-13",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__balance_transactions.payout_is_automatic",
+     "source_column:stripe.payout.automatic",
+     "column:stg_stripe__payout.is_automatic"
+    ]
+   },
+   {
+    "id": "def-14",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__line_item_enhanced.source_relation",
+     "column:stripe__balance_transactions.source_relation",
+     "column:stripe__subscription_item_mrr_report.source_relation"
+    ]
+   },
+   {
+    "id": "def-15",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__balance_transactions.payout_arrival_date_at",
+     "source_column:stripe.payout.arrival_date",
+     "column:stg_stripe__payout.arrival_date_at"
+    ]
+   },
+   {
+    "id": "def-16",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__subscription_details.is_cancel_at_period_end",
+     "column:stg_stripe__subscription.is_cancel_at_period_end",
+     "source_column:stripe.subscription.cancel_at_period_end"
+    ]
+   },
+   {
+    "id": "def-17",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__subscription_item_mrr_report.month_discount_applied",
+     "column:stripe__subscription_item_mrr_report.month_billed_mrr",
+     "source_column:stripe.subscription_discount.start"
+    ]
+   },
+   {
+    "id": "grain-01",
+    "category": "grain",
+    "rank": null,
+    "top3": [
+     "column:stripe__daily_overview.date_day",
+     "column:stripe__daily_overview.account_daily_id",
+     "column:stripe__daily_overview.rolling_total_daily_sales_count"
+    ]
+   },
+   {
+    "id": "grain-02",
+    "category": "grain",
+    "rank": null,
+    "top3": [
+     "column:stripe__subscription_item_mrr_report.customer_id",
+     "column:stripe__subscription_item_mrr_report.subscription_item_id",
+     "column:stripe__subscription_item_mrr_report.subscription_id"
+    ]
+   },
+   {
+    "id": "grain-03",
+    "category": "grain",
+    "rank": null,
+    "top3": [
+     "column:stripe__invoice_line_item_details.invoice_line_item_id",
+     "column:stripe__invoice_line_item_details.invoice_id",
+     "column:stripe__invoice_line_item_details.invoice_item_id"
+    ]
+   },
+   {
+    "id": "grain-04",
+    "category": "grain",
+    "rank": null,
+    "top3": [
+     "column:stripe__ending_balance_reconciliation_itemized_4.description",
+     "column:stripe__ending_balance_reconciliation_itemized_4.card_address_line_2",
+     "column:stripe__ending_balance_reconciliation_itemized_4.customer_address_line_2"
+    ]
+   },
+   {
+    "id": "grain-05",
+    "category": "grain",
+    "rank": 1,
+    "top3": [
+     "model:int_stripe__date_spine",
+     "lineage:int_stripe__date_spine",
+     "model:int_stripe__account_daily"
+    ]
+   },
+   {
+    "id": "grain-06",
+    "category": "grain",
+    "rank": null,
+    "top3": [
+     "column:stripe__balance_transactions.customer_description",
+     "column:stripe__balance_transactions.customer_id",
+     "column:stripe__balance_transactions.customer_facing_currency"
+    ]
+   },
+   {
+    "id": "test-01",
+    "category": "test",
+    "rank": null,
+    "top3": [
+     "column:stripe__invoice_line_item_details.unique_invoice_line_item_id",
+     "column:stripe__invoice_line_item_details.invoice_line_item_id",
+     "source_column:stripe.invoice_line_item.unique_id"
+    ]
+   },
+   {
+    "id": "test-02",
+    "category": "test",
+    "rank": null,
+    "top3": [
+     "column:stripe__daily_overview.account_daily_id",
+     "column:stripe__daily_overview.rolling_total_daily_adjustments_count",
+     "column:stripe__daily_overview.date_day"
+    ]
+   },
+   {
+    "id": "test-03",
+    "category": "test",
+    "rank": 7,
+    "top3": [
+     "source_column:stripe.invoice_line_item.id",
+     "source_column:stripe.invoice_line_item.invoice_id",
+     "source_column:stripe.invoice_line_item.invoice_item_id"
+    ]
+   },
+   {
+    "id": "test-04",
+    "category": "test",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__balance_transaction.balance_transaction_id",
+     "column:stg_stripe__fee.balance_transaction_id",
+     "column:stg_stripe__transfer.balance_transaction_id"
+    ]
+   },
+   {
+    "id": "lin-01",
+    "category": "lineage",
+    "rank": null,
+    "top3": [
+     "column:stripe__daily_overview.account_daily_id",
+     "column:stripe__daily_overview.date_day",
+     "column:stripe__daily_overview.rolling_total_daily_payouts_count"
+    ]
+   },
+   {
+    "id": "lin-02",
+    "category": "lineage",
+    "rank": null,
+    "top3": [
+     "column:stripe__balance_transactions.payment_method_type",
+     "column:stripe__balance_transactions.balance_transaction_description",
+     "column:stripe__balance_transactions.balance_transaction_id"
+    ]
+   },
+   {
+    "id": "lin-03",
+    "category": "lineage",
+    "rank": null,
+    "top3": [
+     "column:stripe__invoice_details.source_relation",
+     "column:stripe__invoice_line_item_details.source_relation",
+     "column:stripe__invoice_details.balance_transaction_id"
+    ]
+   },
+   {
+    "id": "lin-04",
+    "category": "lineage",
+    "rank": null,
+    "top3": [
+     "source_column:stripe.payout.type",
+     "source_column:stripe.payout.source_type",
+     "source_column:stripe.payout.method"
+    ]
+   },
+   {
+    "id": "lin-05",
+    "category": "lineage",
+    "rank": null,
+    "top3": [
+     "column:stg_stripe__charge.customer_id",
+     "column:stg_stripe__charge.metadata",
+     "column:stg_stripe__charge.is_refunded"
+    ]
+   },
+   {
+    "id": "src-01",
+    "category": "source",
+    "rank": null,
+    "top3": [
+     "source_column:stripe.balance_transaction.source",
+     "source_column:stripe.payout_balance_transaction.balance_transaction_id",
+     "column:stripe__balance_transactions.balance_transaction_source_id"
+    ]
+   },
+   {
+    "id": "src-02",
+    "category": "source",
+    "rank": 2,
+    "top3": [
+     "source_column:stripe.balance_transaction.available_on",
+     "source_column:stripe.balance_transaction.status",
+     "column:stripe__balance_transactions.balance_transaction_available_on"
+    ]
+   }
+  ]
+ },
+ "Hybride BM25 + e5 + identifiants + glossaire": {
+  "n": 34,
+  "hit@1": 0.647,
+  "hit@3": 0.882,
+  "hit@5": 0.882,
+  "hit@8": 0.882,
+  "mrr@10": 0.76,
+  "hit@5_by_category": {
+   "definition": 1.0,
+   "grain": 0.5,
+   "test": 1.0,
+   "lineage": 0.8,
+   "source": 1.0
+  },
+  "per_question": [
+   {
+    "id": "def-01",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__balance_transactions.balance_transaction_net",
+     "source_column:stripe.balance_transaction.net",
+     "column:stripe__balance_transactions.balance_transaction_id"
+    ]
+   },
+   {
+    "id": "def-02",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__invoice_line_item_details.price_plan_amount",
+     "column:stg_stripe__price_plan.unit_amount",
+     "column:stg_stripe__credit_note.credit_note_amount"
+    ]
+   },
+   {
+    "id": "def-03",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "source_column:stripe.payout.status",
+     "column:stg_stripe__payout.status",
+     "column:stripe__payout_itemized_3.payout_status"
+    ]
+   },
+   {
+    "id": "def-04",
+    "category": "definition",
+    "rank": 3,
+    "top3": [
+     "lineage:stripe__customer_overview",
+     "model:stripe__customer_overview",
+     "column:stripe__customer_overview.account_balance"
+    ]
+   },
+   {
+    "id": "def-05",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__daily_overview.daily_end_balance_amount",
+     "column:stripe__daily_overview.rolling_daily_end_balance_amount",
+     "model:stripe__daily_overview"
+    ]
+   },
+   {
+    "id": "def-06",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__daily_overview.total_daily_payout_fee_amount",
+     "column:stripe__daily_overview.rolling_total_daily_payout_fee_amount",
+     "column:stripe__daily_overview.rolling_total_daily_payouts_count"
+    ]
+   },
+   {
+    "id": "def-07",
+    "category": "definition",
+    "rank": 2,
+    "top3": [
+     "column:stripe__line_item_enhanced.subscription_status",
+     "column:stg_stripe__subscription.status",
+     "column:stripe__subscription_details.status"
+    ]
+   },
+   {
+    "id": "def-08",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__subscription_item_mrr_report.month_billed_mrr",
+     "column:stripe__subscription_item_mrr_report.month_contract_mrr",
+     "column:stripe__subscription_item_mrr_report.contract_mrr_type"
+    ]
+   },
+   {
+    "id": "def-09",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__subscription_item_mrr_report.contract_mrr_type",
+     "model:stripe__subscription_item_mrr_report",
+     "column:stripe__subscription_item_mrr_report.subscription_month"
+    ]
+   },
+   {
+    "id": "def-10",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__invoice_details.charge_is_refunded",
+     "source_column:stripe.charge.refunded",
+     "column:stg_stripe__charge.is_refunded"
+    ]
+   },
+   {
+    "id": "def-11",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "source_column:stripe.refund.reason",
+     "column:stripe__balance_transactions.refund_reason",
+     "column:stg_stripe__refund.reason"
+    ]
+   },
+   {
+    "id": "def-12",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__balance_transactions.dispute_count",
+     "source_column:stripe.dispute.evidence_details_submission_count",
+     "source_column:stripe.dispute.evidence_uncategorized_text"
+    ]
+   },
+   {
+    "id": "def-13",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__balance_transactions.payout_is_automatic",
+     "source_column:stripe.payout.automatic",
+     "column:stripe__balance_transactions.automatic_payout_id"
+    ]
+   },
+   {
+    "id": "def-14",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__card.source_relation",
+     "column:stg_stripe__charge.source_relation",
+     "column:stg_stripe__coupon.source_relation"
+    ]
+   },
+   {
+    "id": "def-15",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__payout_itemized_3.payout_expected_arrival_date",
+     "source_column:stripe.payout.arrival_date",
+     "column:stripe__balance_transactions.payout_arrival_date_at"
+    ]
+   },
+   {
+    "id": "def-16",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__subscription.is_cancel_at_period_end",
+     "column:stripe__subscription_details.is_cancel_at_period_end",
+     "source_column:stripe.subscription.cancel_at_period_end"
+    ]
+   },
+   {
+    "id": "def-17",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__subscription_item_mrr_report.month_discount_applied",
+     "column:stripe__subscription_item_mrr_report.month_billed_mrr",
+     "source_column:stripe.discount.amount"
+    ]
+   },
+   {
+    "id": "grain-01",
+    "category": "grain",
+    "rank": 2,
+    "top3": [
+     "lineage:stripe__daily_overview",
+     "model:stripe__daily_overview",
+     "column:stripe__daily_overview.date_day"
+    ]
+   },
+   {
+    "id": "grain-02",
+    "category": "grain",
+    "rank": 2,
+    "top3": [
+     "lineage:stripe__subscription_item_mrr_report",
+     "model:stripe__subscription_item_mrr_report",
+     "column:stripe__subscription_item_mrr_report.subscription_item_id"
+    ]
+   },
+   {
+    "id": "grain-03",
+    "category": "grain",
+    "rank": null,
+    "top3": [
+     "lineage:stripe__invoice_line_item_details",
+     "column:stripe__invoice_line_item_details.invoice_item_id",
+     "column:stripe__invoice_line_item_details.type"
+    ]
+   },
+   {
+    "id": "grain-04",
+    "category": "grain",
+    "rank": null,
+    "top3": [
+     "column:stripe__ending_balance_reconciliation_itemized_4.description",
+     "column:stripe__ending_balance_reconciliation_itemized_4.source_id",
+     "column:stripe__ending_balance_reconciliation_itemized_4.balance_transaction_id"
+    ]
+   },
+   {
+    "id": "grain-05",
+    "category": "grain",
+    "rank": 1,
+    "top3": [
+     "model:int_stripe__date_spine",
+     "lineage:int_stripe__date_spine",
+     "lineage:int_stripe__account_daily"
+    ]
+   },
+   {
+    "id": "grain-06",
+    "category": "grain",
+    "rank": null,
+    "top3": [
+     "column:stripe__balance_transactions.customer_id",
+     "column:stripe__balance_transactions.balance_transaction_reporting_category",
+     "column:stripe__balance_transactions.customer_description"
+    ]
+   },
+   {
+    "id": "test-01",
+    "category": "test",
+    "rank": 2,
+    "top3": [
+     "lineage:stripe__invoice_line_item_details",
+     "model:stripe__invoice_line_item_details",
+     "column:stripe__invoice_line_item_details.unique_invoice_line_item_id"
+    ]
+   },
+   {
+    "id": "test-02",
+    "category": "test",
+    "rank": 2,
+    "top3": [
+     "lineage:stripe__daily_overview",
+     "model:stripe__daily_overview",
+     "column:stripe__daily_overview.date_week"
+    ]
+   },
+   {
+    "id": "test-03",
+    "category": "test",
+    "rank": 2,
+    "top3": [
+     "column:stg_stripe__invoice_line_item.invoice_line_item_id",
+     "column:stripe__invoice_line_item_details.invoice_line_item_id",
+     "source_column:stripe.invoice_line_item.id"
+    ]
+   },
+   {
+    "id": "test-04",
+    "category": "test",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__balance_transaction.balance_transaction_id",
+     "column:stg_stripe__fee.balance_transaction_id",
+     "model:stg_stripe__balance_transaction"
+    ]
+   },
+   {
+    "id": "lin-01",
+    "category": "lineage",
+    "rank": 1,
+    "top3": [
+     "lineage:stripe__daily_overview",
+     "model:stripe__daily_overview",
+     "column:stripe__daily_overview.date_week"
+    ]
+   },
+   {
+    "id": "lin-02",
+    "category": "lineage",
+    "rank": null,
+    "top3": [
+     "column:stripe__balance_transactions.balance_transaction_id",
+     "column:stripe__balance_transactions.card_brand",
+     "column:stripe__balance_transactions.balance_transaction_source_id"
+    ]
+   },
+   {
+    "id": "lin-03",
+    "category": "lineage",
+    "rank": 1,
+    "top3": [
+     "lineage:stripe__invoice_details",
+     "model:stripe__invoice_details",
+     "lineage:stripe__invoice_line_item_details"
+    ]
+   },
+   {
+    "id": "lin-04",
+    "category": "lineage",
+    "rank": 1,
+    "top3": [
+     "source:stripe.payout",
+     "source_column:stripe.payout.source_type",
+     "source_column:stripe.payout.livemode"
+    ]
+   },
+   {
+    "id": "lin-05",
+    "category": "lineage",
+    "rank": 1,
+    "top3": [
+     "lineage:stg_stripe__charge",
+     "column:stg_stripe__charge.balance_transaction_id",
+     "column:stg_stripe__charge.metadata"
+    ]
+   },
+   {
+    "id": "src-01",
+    "category": "source",
+    "rank": 1,
+    "top3": [
+     "source:stripe.balance_transaction",
+     "source_column:stripe.balance_transaction.source",
+     "source_column:stripe.balance_transaction.amount"
+    ]
+   },
+   {
+    "id": "src-02",
+    "category": "source",
+    "rank": 2,
+    "top3": [
+     "source_column:stripe.balance_transaction.available_on",
+     "source_column:stripe.balance_transaction.status",
+     "source_column:stripe.balance_transaction.source"
+    ]
+   }
+  ]
+ },
+ "+ réécriture Claude": {
+  "n": 34,
+  "hit@1": 0.735,
+  "hit@3": 0.882,
+  "hit@5": 0.882,
+  "hit@8": 0.882,
+  "mrr@10": 0.804,
+  "hit@5_by_category": {
+   "definition": 1.0,
+   "grain": 0.5,
+   "test": 1.0,
+   "lineage": 0.8,
+   "source": 1.0
+  },
+  "per_question": [
+   {
+    "id": "def-01",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__balance_transactions.balance_transaction_net",
+     "source_column:stripe.balance_transaction.net",
+     "column:stripe__balance_transactions.balance_transaction_id"
+    ]
+   },
+   {
+    "id": "def-02",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__invoice_line_item_details.price_plan_amount",
+     "column:stripe__activity_itemized_2.amount",
+     "column:stg_stripe__price_plan.unit_amount"
+    ]
+   },
+   {
+    "id": "def-03",
+    "category": "definition",
+    "rank": 2,
+    "top3": [
+     "column:stg_stripe__payout_balance_transaction.payout_id",
+     "source_column:stripe.payout.status",
+     "column:stg_stripe__payout.status"
+    ]
+   },
+   {
+    "id": "def-04",
+    "category": "definition",
+    "rank": 2,
+    "top3": [
+     "lineage:stripe__customer_overview",
+     "column:stripe__customer_overview.account_balance",
+     "column:stripe__customer_overview.customer_balance"
+    ]
+   },
+   {
+    "id": "def-05",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__daily_overview.daily_end_balance_amount",
+     "column:stripe__daily_overview.rolling_daily_end_balance_amount",
+     "column:stripe__daily_overview.rolling_total_daily_refunds_amount"
+    ]
+   },
+   {
+    "id": "def-06",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__daily_overview.total_daily_payout_fee_amount",
+     "column:stripe__daily_overview.rolling_total_daily_payout_fee_amount",
+     "column:stripe__daily_overview.rolling_total_daily_payouts_count"
+    ]
+   },
+   {
+    "id": "def-07",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__subscription.status",
+     "column:stripe__subscription_details.status",
+     "column:stripe__subscription_item_mrr_report.subscription_status"
+    ]
+   },
+   {
+    "id": "def-08",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__subscription_item_mrr_report.month_billed_mrr",
+     "column:stripe__subscription_item_mrr_report.month_contract_mrr",
+     "column:stripe__subscription_item_mrr_report.contract_mrr_type"
+    ]
+   },
+   {
+    "id": "def-09",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__subscription_item_mrr_report.contract_mrr_type",
+     "column:stripe__subscription_item_mrr_report.subscription_month",
+     "model:stripe__subscription_item_mrr_report"
+    ]
+   },
+   {
+    "id": "def-10",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__invoice_details.charge_is_refunded",
+     "source_column:stripe.charge.refunded",
+     "column:stg_stripe__charge.is_refunded"
+    ]
+   },
+   {
+    "id": "def-11",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "source_column:stripe.refund.reason",
+     "column:stripe__balance_transactions.refund_reason",
+     "column:stg_stripe__refund.reason"
+    ]
+   },
+   {
+    "id": "def-12",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__balance_transactions.dispute_count",
+     "source_column:stripe.dispute.evidence_details_submission_count",
+     "source_column:stripe.dispute.evidence_uncategorized_text"
+    ]
+   },
+   {
+    "id": "def-13",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__balance_transactions.payout_is_automatic",
+     "source_column:stripe.payout.automatic",
+     "column:stripe__balance_transactions.automatic_payout_id"
+    ]
+   },
+   {
+    "id": "def-14",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__card.source_relation",
+     "column:stg_stripe__charge.source_relation",
+     "column:stg_stripe__coupon.source_relation"
+    ]
+   },
+   {
+    "id": "def-15",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__payout_itemized_3.payout_expected_arrival_date",
+     "source_column:stripe.payout.arrival_date",
+     "column:stripe__balance_transactions.payout_arrival_date_at"
+    ]
+   },
+   {
+    "id": "def-16",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__subscription_details.is_cancel_at_period_end",
+     "column:stg_stripe__subscription.is_cancel_at_period_end",
+     "source_column:stripe.subscription.cancel_at_period_end"
+    ]
+   },
+   {
+    "id": "def-17",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__subscription_item_mrr_report.month_discount_applied",
+     "column:stripe__subscription_item_mrr_report.month_billed_mrr",
+     "model:stripe__subscription_item_mrr_report"
+    ]
+   },
+   {
+    "id": "grain-01",
+    "category": "grain",
+    "rank": 2,
+    "top3": [
+     "lineage:stripe__daily_overview",
+     "model:stripe__daily_overview",
+     "column:stripe__daily_overview.date_day"
+    ]
+   },
+   {
+    "id": "grain-02",
+    "category": "grain",
+    "rank": 1,
+    "top3": [
+     "model:stripe__subscription_item_mrr_report",
+     "lineage:stripe__subscription_item_mrr_report",
+     "column:stripe__subscription_item_mrr_report.subscription_item_id"
+    ]
+   },
+   {
+    "id": "grain-03",
+    "category": "grain",
+    "rank": null,
+    "top3": [
+     "lineage:stripe__invoice_line_item_details",
+     "column:stripe__invoice_line_item_details.invoice_item_id",
+     "column:stripe__invoice_line_item_details.invoice_line_item_memo"
+    ]
+   },
+   {
+    "id": "grain-04",
+    "category": "grain",
+    "rank": null,
+    "top3": [
+     "column:stripe__ending_balance_reconciliation_itemized_4.description",
+     "column:stripe__ending_balance_reconciliation_itemized_4.source_id",
+     "column:stripe__ending_balance_reconciliation_itemized_4.balance_transaction_id"
+    ]
+   },
+   {
+    "id": "grain-05",
+    "category": "grain",
+    "rank": 1,
+    "top3": [
+     "model:int_stripe__date_spine",
+     "lineage:int_stripe__date_spine",
+     "lineage:int_stripe__account_daily"
+    ]
+   },
+   {
+    "id": "grain-06",
+    "category": "grain",
+    "rank": null,
+    "top3": [
+     "column:stripe__balance_transactions.customer_id",
+     "column:stripe__balance_transactions.balance_transaction_reporting_category",
+     "column:stripe__balance_transactions.balance_transaction_created_at"
+    ]
+   },
+   {
+    "id": "test-01",
+    "category": "test",
+    "rank": 1,
+    "top3": [
+     "model:stripe__invoice_line_item_details",
+     "lineage:stripe__invoice_line_item_details",
+     "column:stripe__invoice_line_item_details.unique_invoice_line_item_id"
+    ]
+   },
+   {
+    "id": "test-02",
+    "category": "test",
+    "rank": 1,
+    "top3": [
+     "model:stripe__daily_overview",
+     "lineage:stripe__daily_overview",
+     "column:stripe__daily_overview.date_day"
+    ]
+   },
+   {
+    "id": "test-03",
+    "category": "test",
+    "rank": 2,
+    "top3": [
+     "column:stg_stripe__invoice_line_item.invoice_line_item_id",
+     "column:stripe__invoice_line_item_details.invoice_line_item_id",
+     "source_column:stripe.invoice_line_item.id"
+    ]
+   },
+   {
+    "id": "test-04",
+    "category": "test",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__balance_transaction.balance_transaction_id",
+     "column:stg_stripe__fee.balance_transaction_id",
+     "model:stg_stripe__balance_transaction"
+    ]
+   },
+   {
+    "id": "lin-01",
+    "category": "lineage",
+    "rank": 1,
+    "top3": [
+     "lineage:stripe__daily_overview",
+     "model:stripe__daily_overview",
+     "column:stripe__daily_overview.date_week"
+    ]
+   },
+   {
+    "id": "lin-02",
+    "category": "lineage",
+    "rank": null,
+    "top3": [
+     "column:stripe__balance_transactions.balance_transaction_id",
+     "column:stripe__balance_transactions.balance_transaction_source_id",
+     "column:stripe__balance_transactions.card_brand"
+    ]
+   },
+   {
+    "id": "lin-03",
+    "category": "lineage",
+    "rank": 1,
+    "top3": [
+     "lineage:stripe__invoice_details",
+     "model:stripe__invoice_details",
+     "lineage:stripe__invoice_line_item_details"
+    ]
+   },
+   {
+    "id": "lin-04",
+    "category": "lineage",
+    "rank": 1,
+    "top3": [
+     "source:stripe.payout",
+     "model:stg_stripe__payout",
+     "source_column:stripe.payout.source_type"
+    ]
+   },
+   {
+    "id": "lin-05",
+    "category": "lineage",
+    "rank": 1,
+    "top3": [
+     "lineage:stg_stripe__charge",
+     "column:stg_stripe__charge.balance_transaction_id",
+     "column:stg_stripe__charge.customer_id"
+    ]
+   },
+   {
+    "id": "src-01",
+    "category": "source",
+    "rank": 1,
+    "top3": [
+     "source:stripe.balance_transaction",
+     "source_column:stripe.balance_transaction.source",
+     "source_column:stripe.balance_transaction.amount"
+    ]
+   },
+   {
+    "id": "src-02",
+    "category": "source",
+    "rank": 3,
+    "top3": [
+     "source_column:stripe.balance_transaction.available_on",
+     "column:stg_stripe__balance_transaction.available_on",
+     "source_column:stripe.balance_transaction.status"
     ]
    }
   ]

@@ -1,0 +1,659 @@
+{
+ "n": 38,
+ "answered_when_answerable": 0.882,
+ "abstained_when_unanswerable": 1.0,
+ "grounded_rate": 0.974,
+ "cites_gold_source": 0.853,
+ "judge_correct": 0.967,
+ "correct_over_answerable": 0.853,
+ "judge_unreadable": 0,
+ "median_latency_ms": 3265,
+ "rows": [
+  {
+   "id": "def-01",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse donne la même définition que la référence (montant brut moins frais, remboursements et litiges) et les précisions ajoutées sur l'unité monétaire et la source ne la contredisent pas.",
+   "answer": "La colonne `balance_transaction_net` du modèle `stripe__balance_transactions` représente le montant net de la transaction, c'est-à-dire le montant brut moins les frais, les remboursements et les litiges [S1].\n\nSes valeurs peuvent être exprimées soit dans la plus petite unité monétaire (par défaut), soit dans l'unité monétaire principale (divisée par 100), selon la variable `stripe__convert_values` [S1].\n\nElle provient de la colonne `net` de la table source `stripe.balance_transaction`, qui correspond au montant net de la transaction, en centimes [S2].",
+   "latency_ms": 3297,
+   "usage": {
+    "input_tokens": 1065,
+    "output_tokens": 210
+   }
+  },
+  {
+   "id": "def-02",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique la plus petite unité monétaire par défaut et l'unité principale (divisée par 100) via stripe__convert_values, ce qui correspond à la référence.",
+   "answer": "Dans les colonnes documentées, les montants sont exprimés par défaut dans la plus petite unité monétaire (par exemple les centimes). Ils peuvent aussi l'être dans l'unité monétaire principale (valeur divisée par 100), selon la variable `stripe__convert_values` [S1][S2][S3][S4][S5][S6][S7][S8]. Le README du package décrit l'activation de cette conversion centimes → dollars [S1][S3].\n\nExemples de colonnes concernées :\n- `stg_stripe__payment_intent.amount` [S1]\n- `stg_stripe__price_plan.unit_amount` [S2]\n- `stg_stripe__credit_note.credit_note_amount` [S3]\n- `stg_stripe__payout.amount` [S4]\n- `stripe__invoice_line_item_details.price_plan_amount` [S5]\n- `stg_stripe__balance_transaction.amount` [S6]\n- `stg_stripe__invoice.amount_paid` [S7]\n- `stg_stripe__refund.amount` [S8]\n\nLes sources fournies ne précisent pas quelle devise s'applique : la documentation parle seulement de « currency units ».",
+   "latency_ms": 5354,
+   "usage": {
+    "input_tokens": 1901,
+    "output_tokens": 529
+   }
+  },
+  {
+   "id": "def-03",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse liste exactement les cinq valeurs de la référence (paid, pending, in_transit, canceled, failed) et les détails ajoutés sur le cycle de vie ne la contredisent pas.",
+   "answer": "Le statut d'un payout peut prendre cinq valeurs : `paid`, `pending`, `in_transit`, `canceled` ou `failed`. Cela vaut pour la table source `stripe.payout` (colonne `status`) [S2], pour le modèle `stg_stripe__payout` (colonne `status`) [S3], pour `stripe__payout_itemized_3` (colonne `payout_status`) [S4] et pour `stripe__balance_transactions` (colonne `payout_status`) [S6].\n\nSelon la description de `stripe__payout_itemized_3.payout_status` [S4] :\n- Un payout est `pending` tant qu'il n'a pas été soumis à la banque [S4].\n- Il passe ensuite à `in_transit` une fois soumis [S4].\n- Il devient `paid` si la transaction aboutit [S4].\n- Si elle n'aboutit pas, son statut passe à `failed` ou `canceled` [S4].",
+   "latency_ms": 4255,
+   "usage": {
+    "input_tokens": 1367,
+    "output_tokens": 389
+   }
+  },
+  {
+   "id": "def-04",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique bien qu'un solde négatif correspond à un crédit appliqué à la prochaine facture, et les précisions ajoutées (solde positif = montant dû, etc.) ne contredisent pas la référence.",
+   "answer": "Dans `stripe__customer_overview`, un solde négatif signifie que le client dispose d'un crédit à appliquer à sa prochaine facture. Cela vaut pour `account_balance` [S2] comme pour `customer_balance` [S3], dont les descriptions sont identiques sur ce point.\n\nÀ l'inverse, un solde positif correspond à un montant dû, qui sera ajouté à la prochaine facture du client [S2][S3].\n\nPrécisions sur `customer_balance` :\n- Le solde ne tient pas compte des factures impayées. Il ne prend en compte que les montants qui n'ont pas encore été appliqués avec succès à une facture [S3].\n- Il n'est pris en compte qu'au moment où les factures sont finalisées [S3].",
+   "latency_ms": 3103,
+   "usage": {
+    "input_tokens": 1621,
+    "output_tokens": 260
+   }
+  },
+  {
+   "id": "def-05",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse donne la même formule que la référence (daily_net_activity_amount + total_daily_gross_payout_amount) et l'information supplémentaire sur l'unité monétaire ne la contredit pas.",
+   "answer": "`daily_end_balance_amount` (modèle `stripe__daily_overview`) est calculée comme `daily_net_activity_amount` + `total_daily_gross_payout_amount` [S1].\n\nLes valeurs peuvent être exprimées dans la plus petite unité monétaire (par défaut) ou dans l'unité monétaire principale (divisée par 100), selon la variable `stripe__convert_values` [S1].",
+   "latency_ms": 2191,
+   "usage": {
+    "input_tokens": 1598,
+    "output_tokens": 144
+   }
+  },
+  {
+   "id": "def-06",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique bien que la colonne mesure le total des frais pour les transactions de type payout ou transfer, conformément à la référence; les détails additionnels ne la contredisent pas.",
+   "answer": "La colonne `total_daily_payout_fee_amount` du modèle `stripe__daily_overview` mesure le total des frais (« fee ») pour les transactions dont le type est payout ou transfer [S1].\n\nLes valeurs sont exprimées par défaut dans la plus petite unité monétaire. Elles peuvent aussi l'être dans l'unité monétaire principale (divisée par 100), selon la variable `stripe__convert_values` [S1].\n\nLe cumul de cette colonne est fourni par `rolling_total_daily_payout_fee_amount` [S2].",
+   "latency_ms": 3410,
+   "usage": {
+    "input_tokens": 1727,
+    "output_tokens": 314
+   }
+  },
+  {
+   "id": "def-07",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse liste exactement les sept statuts de la référence (incomplete, incomplete_expired, trialing, active, past_due, canceled, unpaid) et les détails supplémentaires sur la documentation ne la contredisent pas.",
+   "answer": "Un abonnement peut avoir les statuts suivants : `incomplete`, `incomplete_expired`, `trialing`, `active`, `past_due`, `canceled` ou `unpaid`. Cette liste de valeurs possibles est documentée à plusieurs niveaux :\n\n- Dans les tables sources : `stripe.subscription_history.status` [S6] et `stripe.subscription.status` [S7].\n- Dans le modèle de staging : `stg_stripe__subscription.status` [S2].\n- Dans les modèles finaux : `stripe__subscription_details.status` [S3] et `stripe__subscription_item_mrr_report.subscription_status` [S4].\n\nLa colonne `stripe__line_item_enhanced.subscription_status` est décrite simplement comme « Subscription status », sans liste de valeurs [S1].",
+   "latency_ms": 3687,
+   "usage": {
+    "input_tokens": 1249,
+    "output_tokens": 283
+   }
+  },
+  {
+   "id": "def-08",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique que month_contract_mrr est avant remises et que month_billed_mrr est net après remises (contract moins month_discount_applied), conformément à la référence, sans contradiction.",
+   "answer": "La différence tient à la prise en compte des remises :\n\n- `month_contract_mrr` est le revenu récurrent mensuel contractuel de l'élément d'abonnement pour le mois, **avant** application des remises. Pour les mois historiques, il utilise le prix et la quantité de la ligne de facture qui a facturé ce mois [S2].\n- `month_billed_mrr` est le revenu récurrent mensuel net pour ce même élément et ce même mois, **après** application des remises. Il correspond à `month_contract_mrr` moins `month_discount_applied` [S1].\n\nLa remise `month_discount_applied` est répartie proportionnellement à la part de l'élément dans le MRR contractuel total de l'abonnement [S8].\n\nLes deux colonnes peuvent être exprimées dans la plus petite unité monétaire (par défaut) ou dans l'unité principale (divisée par 100), selon la variable `stripe__convert_values` [S1][S2].",
+   "latency_ms": 3870,
+   "usage": {
+    "input_tokens": 2012,
+    "output_tokens": 326
+   }
+  },
+  {
+   "id": "def-09",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse liste les six catégories de référence (new, expansion, contraction, churned, reactivation, unchanged) et signale que `unknown` n'est pas cité dans la description du modèle, sans contredire la référence.",
+   "answer": "Le modèle `stripe__subscription_item_mrr_report` classe chaque mois de chaque élément d'abonnement dans la colonne `contract_mrr_type`, à partir de `month_contract_mrr` [S1][S3]. Les valeurs possibles sont :\n\n- `new` : premier mois avec du MRR [S1]\n- `expansion` : le MRR a augmenté [S1]\n- `contraction` : le MRR a diminué mais reste positif [S1]\n- `churned` : le MRR est tombé à zéro [S1]\n- `reactivation` : le MRR est revenu après être resté à zéro pendant au moins 3 mois [S1]\n- `unchanged` : le MRR est resté identique [S1]\n- `unknown` : valeur possible supplémentaire, sans autre précision dans les sources [S1]\n\nLa description du modèle ne cite que les six premières catégories, sans `unknown` [S3].",
+   "latency_ms": 4541,
+   "usage": {
+    "input_tokens": 1718,
+    "output_tokens": 421
+   }
+  },
+  {
+   "id": "def-10",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique que charge_is_refunded reste à false en cas de remboursement partiel et que la colonne n'indique qu'un remboursement total, conformément à la référence, sans contradiction.",
+   "answer": "Si le paiement n'est remboursé que partiellement, `charge_is_refunded` reste à `false`. Cette colonne indique si la charge a été entièrement remboursée [S1].\n\nLe même comportement est documenté en amont : la colonne `is_refunded` de `stg_stripe__charge` [S3] et la colonne `refunded` de la table source `stripe.charge` [S2] précisent qu'un remboursement partiel laisse l'attribut à `false`.\n\nPour le montant remboursé, la table source `stripe.charge` fournit la colonne `amount_refunded` [S4].",
+   "latency_ms": 2839,
+   "usage": {
+    "input_tokens": 1091,
+    "output_tokens": 201
+   }
+  },
+  {
+   "id": "def-11",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse liste les mêmes quatre raisons (duplicate, fraudulent, requested_by_customer fournies par l'utilisateur, expired_uncaptured_charge générée par Stripe) sans contradiction.",
+   "answer": "Les raisons de remboursement (`reason`) peuvent être :\n\n- Fournies par l'utilisateur : `duplicate`, `fraudulent` ou `requested_by_customer` [S1][S2][S3].\n- Générées en interne par Stripe : `expired_uncaptured_charge` [S1][S2][S3].\n\nCette information se retrouve dans la colonne source `stripe.refund.reason` [S1], dans la colonne `stg_stripe__refund.reason` [S3] et dans la colonne `stripe__balance_transactions.refund_reason` [S2].",
+   "latency_ms": 3050,
+   "usage": {
+    "input_tokens": 1405,
+    "output_tokens": 196
+   }
+  },
+  {
+   "id": "def-12",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique que dispute_count compte les litiges sur la transaction et qu'au-delà de 1 il faut joindre les données dispute pour le détail de chaque litige, ce qui correspond à la référence.",
+   "answer": "`dispute_count`, dans le modèle `stripe__balance_transactions`, compte le nombre de litiges (disputes) soulevés contre cette transaction [S1].\n\nS'il est supérieur à 1, il faut joindre les données de `dispute` pour obtenir des informations supplémentaires sur chacun des litiges [S1].",
+   "latency_ms": 2382,
+   "usage": {
+    "input_tokens": 1158,
+    "output_tokens": 114
+   }
+  },
+  {
+   "id": "def-13",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse donne la même définition que la référence (vrai si créé par un calendrier de versements automatiques, faux si demandé manuellement) et les détails ajoutés sur les tables source ne la contredisent pas.",
+   "answer": "`payout_is_automatic` (modèle `stripe__balance_transactions`) vaut vrai (« true ») si le versement (payout) a été créé par un calendrier de versements automatiques, et faux (« false ») s'il a été demandé manuellement [S1].\n\nCette colonne correspond à la colonne `automatic` de la table source `stripe.payout` [S2], qui apparaît sous le nom `is_automatic` dans le modèle `stg_stripe__payout` [S4]. Ces deux descriptions sont identiques à celle de `payout_is_automatic` [S2][S4].",
+   "latency_ms": 2720,
+   "usage": {
+    "input_tokens": 1139,
+    "output_tokens": 201
+   }
+  },
+  {
+   "id": "def-14",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique que la colonne désigne la source d'origine (schéma via union_schemas, base via union_databases) et qu'elle est vide sans union, ce qui correspond à la référence.",
+   "answer": "La colonne `source_relation` indique d'où proviennent les données : c'est la source dont la ligne a été extraite [S1][S2][S3][S4][S5][S6][S7][S8].\n\n- Si la variable `union_schemas` est utilisée, elle contient le schéma source [S1][S2][S3][S4][S5][S6][S7][S8].\n- Si la variable `union_databases` est utilisée, elle contient la base de données source [S1][S2][S3][S4][S5][S6][S7][S8].\n- Si plusieurs sources ne sont pas regroupées (union), elle contient une chaîne vide [S1][S2][S3][S4][S5][S6][S7][S8].\n\nElle est documentée avec la même description dans plusieurs modèles : `stg_stripe__card` [S1], `stg_stripe__charge` [S2], `stg_stripe__coupon` [S3], `stripe__balance_transactions` [S4], `stg_stripe__balance_transaction` [S5], `stg_stripe__discount` [S6], `stg_stripe__account` [S7] et `stg_stripe__product` [S8].",
+   "latency_ms": 4818,
+   "usage": {
+    "input_tokens": 1442,
+    "output_tokens": 489
+   }
+  },
+  {
+   "id": "def-15",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse confirme que la date d'arrivée prévue tient compte des week-ends et des jours fériés bancaires, comme la référence, et les détails ajoutés sur les colonnes ne la contredisent pas.",
+   "answer": "Oui. La date d'arrivée prévue d'un payout tient compte des retards tels que les week-ends et les jours fériés bancaires. Cette précision figure dans plusieurs descriptions de colonnes :\n\n- `stripe.payout.arrival_date` (table source) : date à laquelle le payout est attendu en banque, en tenant compte de ces retards [S2].\n- `stg_stripe__payout.arrival_date_at` : même description [S4].\n- `stripe__balance_transactions.payout_arrival_date_at` : même description [S3].\n- `stripe__payout_itemized_3.payout_expected_arrival_date` : date à laquelle le payout doit arriver en banque, en tenant compte de ces retards [S1].",
+   "latency_ms": 3686,
+   "usage": {
+    "input_tokens": 1542,
+    "output_tokens": 248
+   }
+  },
+  {
+   "id": "def-16",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique que l'abonnement doit être annulé à la fin de la période courante, ce qui correspond à l'essentiel de la référence, et rien ne la contredit malgré la fin tronquée.",
+   "answer": "`is_cancel_at_period_end` est un booléen qui indique si l'abonnement doit être annulé à la fin de la période courante [S2]. La colonne source `cancel_at_period_end` des tables `stripe.subscription` et `stripe.subscription_history` a la même description [S3][S4].\n\n- Dans `stripe__subscription_details`, si l'abonnement a été annulé avec le flag `at_period_end` à true, `cancel_at_period_end`",
+   "latency_ms": 5844,
+   "usage": {
+    "input_tokens": 1171,
+    "output_tokens": 600
+   }
+  },
+  {
+   "id": "def-17",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique que la remise est répartie au prorata de la part de l'item dans le MRR contractuel total de l'abonnement, ce qui correspond à la référence; les détails supplémentaires ne la contredisent pas.",
+   "answer": "La colonne `month_discount_applied` du modèle `stripe__subscription_item_mrr_report` correspond au montant de remise appliqué à l'item d'abonnement pour le mois concerné. Cette remise est répartie au prorata de la part de l'item dans le MRR contractuel total de l'abonnement [S1].\n\nLes valeurs peuvent être exprimées dans la plus petite unité monétaire (par défaut) ou dans l'unité monétaire principale (divisée par 100), selon la variable `stripe__convert_values` [S1].\n\nCette remise est ensuite déduite de `month_contract_mrr` pour obtenir `month_billed_mrr` (`month_contract_mrr` moins `month_discount_applied`) [S2].",
+   "latency_ms": 3104,
+   "usage": {
+    "input_tokens": 1698,
+    "output_tokens": 254
+   }
+  },
+  {
+   "id": "grain-01",
+   "category": "grain",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse reprend l'essentiel de la référence (par compte et par jour, totaux quotidiens et cumulés par type de transaction) ; « virements » équivaut à « payouts » et les détails ajoutés ne la contredisent pas.",
+   "answer": "Chaque ligne de `stripe__daily_overview` représente, par compte et par jour, un récapitulatif des totaux quotidiens et des totaux cumulés (rolling) par type de transaction (soldes, paiements, remboursements, virements et autres transactions) [S2].\n\n- Le jour (`date_day`) est issu de la date de chaque balance transaction [S3].\n- La granularité est garantie par un test d'unicité sur la combinaison `source_relation`, `account_id`, `date_day` [S2].\n- La clé de substitution `account_daily_id` est construite à partir de `source_relation`, `account_id` et `date_day` [S8].",
+   "latency_ms": 3326,
+   "usage": {
+    "input_tokens": 1636,
+    "output_tokens": 220
+   }
+  },
+  {
+   "id": "grain-02",
+   "category": "grain",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique un enregistrement par item d'abonnement et par mois, ce qui correspond à la référence, et les détails supplémentaires (test d'unicité, colonnes) ne la contredisent pas.",
+   "answer": "La granularité de `stripe__subscription_item_mrr_report` est un enregistrement par item d'abonnement et par mois, avec des métriques de MRR (revenu récurrent mensuel) et une classification des mouvements [S2].\n\nCette granularité est contrôlée par le test d'unicité `unique_combination_of_columns` sur la combinaison `source_relation`, `subscription_item_id` et `subscription_month` [S2].",
+   "latency_ms": 2524,
+   "usage": {
+    "input_tokens": 1438,
+    "output_tokens": 148
+   }
+  },
+  {
+   "id": "grain-03",
+   "category": "grain",
+   "answerable": true,
+   "abstained": false,
+   "grounded": false,
+   "invalid_citations": [],
+   "cites_gold": false,
+   "correct": false,
+   "judge_reason": "La réponse identifie bien une ligne de facture mais ne mentionne l'enrichissement qu'avec la facture, sans le paiement, le client, l'abonnement ni le prix, et affirme que les sources ne décrivent pas le grain.",
+   "answer": "Les sources ne décrivent pas explicitement le grain du modèle, mais elles indiquent qu'une ligne correspond à une ligne de facture (*invoice line item*), enrichie d'informations sur la facture.\n\n-",
+   "latency_ms": 6323,
+   "usage": {
+    "input_tokens": 1164,
+    "output_tokens": 600
+   }
+  },
+  {
+   "id": "grain-04",
+   "category": "grain",
+   "answerable": true,
+   "abstained": true,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": false,
+   "correct": null,
+   "judge_reason": "",
+   "answer": "Je ne trouve pas cette information dans la documentation fournie.",
+   "latency_ms": 3525,
+   "usage": {
+    "input_tokens": 1105,
+    "output_tokens": 243
+   }
+  },
+  {
+   "id": "grain-05",
+   "category": "grain",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique que chaque enregistrement représente un jour de chaque année calendaire, ce qui correspond à la référence ; les détails de lignage ajoutés ne la contredisent pas.",
+   "answer": "`int_stripe__date_spine` est un modèle de la couche intermédiaire dont chaque enregistrement représente un jour de chaque année calendaire [S1].\n\nDans le lignage, il est construit directement à partir de `stg_stripe__account` et de `stripe__balance_transactions` [S2]. Il alimente ensuite `int_stripe__account_daily` et `int_stripe__account_rolling_totals` [S2], ce que confirment les lignages de ces deux modèles [S3][S5].\n\nCes deux modèles représentent respectivement les soldes de fin de journée par compte [S4] et ces mêmes soldes, complétés par les variations dans le temps [S7].",
+   "latency_ms": 4266,
+   "usage": {
+    "input_tokens": 1557,
+    "output_tokens": 420
+   }
+  },
+  {
+   "id": "grain-06",
+   "category": "grain",
+   "answerable": true,
+   "abstained": true,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": false,
+   "correct": null,
+   "judge_reason": "",
+   "answer": "Je ne trouve pas cette information dans la documentation fournie.",
+   "latency_ms": 2593,
+   "usage": {
+    "input_tokens": 931,
+    "output_tokens": 95
+   }
+  },
+  {
+   "id": "test-01",
+   "category": "test",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique bien la combinaison source_relation, invoice_line_item_id et invoice_id, conforme à la référence; les détails additionnels ne la contredisent pas.",
+   "answer": "Le modèle `stripe__invoice_line_item_details` est testé avec `unique_combination_of_columns` sur la combinaison de colonnes `source_relation`, `invoice_line_item_id` et `invoice_id` [S1].\n\nCette combinaison est nécessaire car la même ligne de facture (`invoice_line_item_id`) peut apparaître sur plusieurs factures [S4], et une facture (`invoice_id`) peut contenir plusieurs lignes [S5].\n\nLe modèle amont `stg_stripe__invoice_line_item` est, lui, testé sur une combinaison différente : `source_relation`, `unique_invoice_line_item_id` et `invoice_id` [S7].",
+   "latency_ms": 3478,
+   "usage": {
+    "input_tokens": 1695,
+    "output_tokens": 240
+   }
+  },
+  {
+   "id": "test-02",
+   "category": "test",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse cite le test unique_combination_of_columns sur source_relation, account_id et date_day, identique à la référence, et les ajouts ne la contredisent pas.",
+   "answer": "Le modèle `stripe__daily_overview` est protégé par le test `unique_combination_of_columns` appliqué à la combinaison des colonnes `source_relation`, `account_id` et `date_day` [S1]. Chaque ligne représente donc un compte pour un jour donné [S1].\n\nLa colonne `account_daily_id` est une clé de substitution construite à partir de `source_relation`, `account_id` et `date_day` [S5].",
+   "latency_ms": 2512,
+   "usage": {
+    "input_tokens": 1620,
+    "output_tokens": 149
+   }
+  },
+  {
+   "id": "test-03",
+   "category": "test",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique que l'identifiant peut se répéter parce qu'il apparaît sur plusieurs factures, ce qui correspond à la référence ; la formulation « une même ligne » au lieu de « même article » est une nuance mineure.",
+   "answer": "`invoice_line_item_id` ne suffit pas, car une même ligne de facture peut apparaître sur plusieurs factures. Sa valeur peut donc se répéter. Cela est indiqué pour `invoice_line_item_id` dans `stg_stripe__invoice_line_item` [S1] et dans `stripe__invoice_line_item_details` [S2].\n\nQuelques éléments complémentaires :\n- Dans `stg_stripe__invoice_line_item`, la colonne `invoice_line_item_id` est testée `not_null`, mais aucun test d'unicité n'est mentionné [S1].\n- Dans `stripe__invoice_line_item_details`, `invoice_id` peut aussi se répéter, puisqu'une facture peut avoir plusieurs lignes [S6].\n- Ce modèle contient aussi `unique_invoice_line_item_id`, décrit comme « un identifiant unique généré pour d'anciens ID de lignes de facture issus d'une version antérieure de l'",
+   "latency_ms": 5489,
+   "usage": {
+    "input_tokens": 1107,
+    "output_tokens": 600
+   }
+  },
+  {
+   "id": "test-04",
+   "category": "test",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse mentionne le test not_null sur la colonne et l'unicité de la combinaison source_relation, balance_transaction_id au niveau du modèle, conformément à la référence.",
+   "answer": "Sur la colonne `balance_transaction_id` de `stg_stripe__balance_transaction`, le test déclaré est `not_null` [S1].\n\nLa colonne intervient aussi dans un test défini au niveau du modèle : `unique_combination_of_columns(source_relation, balance_transaction_id)` [S3]. Ce test porte sur la combinaison de `source_relation` et `balance_transaction_id`, pas sur la colonne seule.",
+   "latency_ms": 3265,
+   "usage": {
+    "input_tokens": 1221,
+    "output_tokens": 243
+   }
+  },
+  {
+   "id": "lin-01",
+   "category": "lineage",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse identifie bien int_stripe__account_partitions comme dépendance directe, conformément à la référence ; l'ajout sur l'absence de modèles en aval ne contredit pas la référence.",
+   "answer": "`stripe__daily_overview` est construit directement à partir de `int_stripe__account_partitions` [S1]. Aucun autre modèle ne l'utilise directement en aval [S1].",
+   "latency_ms": 2126,
+   "usage": {
+    "input_tokens": 1625,
+    "output_tokens": 65
+   }
+  },
+  {
+   "id": "lin-02",
+   "category": "lineage",
+   "answerable": true,
+   "abstained": true,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": false,
+   "correct": null,
+   "judge_reason": "",
+   "answer": "Je ne trouve pas cette information dans la documentation fournie.",
+   "latency_ms": 2671,
+   "usage": {
+    "input_tokens": 946,
+    "output_tokens": 24
+   }
+  },
+  {
+   "id": "lin-03",
+   "category": "lineage",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse liste toutes les tables de la référence (charge, customer, invoice, invoice_line_item, plan, price, subscription, subscription_history) et ajoute des détails cohérents sur les modèles staging, sans contradiction.",
+   "answer": "Les tables sources brutes en amont de `stripe__invoice_details` sont : `stripe.charge`, `stripe.customer`, `stripe.invoice`, `stripe.invoice_line_item`, `stripe.plan`, `stripe.price`, `stripe.subscription` et `stripe.subscription_history` [S1].\n\nLe modèle est directement construit à partir de `stg_stripe__charge`, `stg_stripe__customer`, `stg_stripe__invoice`, `stg_stripe__invoice_line_item`, `stg_stripe__price_plan` et `stg_stripe__subscription` [S1].",
+   "latency_ms": 2687,
+   "usage": {
+    "input_tokens": 1603,
+    "output_tokens": 212
+   }
+  },
+  {
+   "id": "lin-04",
+   "category": "lineage",
+   "answerable": true,
+   "abstained": true,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": false,
+   "correct": null,
+   "judge_reason": "",
+   "answer": "Je ne trouve pas cette information dans la documentation fournie.",
+   "latency_ms": 4115,
+   "usage": {
+    "input_tokens": 920,
+    "output_tokens": 322
+   }
+  },
+  {
+   "id": "lin-05",
+   "category": "lineage",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse liste exactement les cinq modèles de la référence et l'ajout sur la source stripe.charge n'est pas contradictoire.",
+   "answer": "Si vous modifiez `stg_stripe__charge`, les modèles qui l'utilisent directement, et qui sont donc impactés, sont les suivants [S1] :\n\n- `int_stripe__incomplete_charges` [S1]\n- `stripe__balance_transactions` [S1]\n- `stripe__invoice_details` [S1]\n- `stripe__line_item_enhanced` [S1]\n- `stripe__subscription_details` [S1]\n\n`stg_stripe__charge` est elle-même construite directement à partir de la source `stripe.charge` [S1].",
+   "latency_ms": 2823,
+   "usage": {
+    "input_tokens": 1065,
+    "output_tokens": 191
+   }
+  },
+  {
+   "id": "src-01",
+   "category": "source",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique que la table contient des transactions de solde représentant les fonds entrant dans le solde du compte Stripe ou en sortant, créées pour chaque type de transaction, ce qui correspond à l'essentiel de la référence sans la contredire.",
+   "answer": "La table source `stripe.balance_transaction` contient des données brutes chargées par Fivetran [S1]. Ses lignes sont des transactions de solde, qui représentent les fonds entrant dans le solde du compte Stripe ou en sortant. Elles sont créées pour chaque type de transaction [S1]. Elle alimente le modèle `stg_stripe__balance_transaction` [S1].\n\nColonnes documentées :\n- `id` : identifiant unique de l'objet [S6].\n- `amount` : montant brut de la transaction, en cents [S3].\n- `fee` : frais payés pour cette transaction, en cents [S8].\n- `net` : montant net de la transaction, en cents [S4].\n- `source` : objet Stripe auquel la transaction est liée [S2].\n- `description` : chaîne arbitraire attachée à l'objet, souvent utile pour l'affichage aux utilisateurs [S5].\n\nCette liste reprend uniquement les colonnes présentes dans les sources fournies et n'est peut-être pas exhaustive.",
+   "latency_ms": 4584,
+   "usage": {
+    "input_tokens": 1000,
+    "output_tokens": 454
+   }
+  },
+  {
+   "id": "src-02",
+   "category": "source",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse identifie bien la colonne `status` avec les valeurs `available` ou `pending`, comme la référence, et la précision sur `available_on` est exacte et sans contradiction.",
+   "answer": "Dans la table source `stripe.balance_transaction`, c'est la colonne `status` qui indique si les fonds nets de la transaction sont déjà disponibles dans le solde Stripe. Elle prend la valeur `available` ou `pending` [S4].\n\nÀ ne pas confondre avec `available_on`, qui donne la date à laquelle les fonds nets deviendront disponibles [S2].",
+   "latency_ms": 3032,
+   "usage": {
+    "input_tokens": 1054,
+    "output_tokens": 134
+   }
+  },
+  {
+   "id": "out-01",
+   "category": "unanswerable",
+   "answerable": false,
+   "abstained": true,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": null,
+   "correct": null,
+   "judge_reason": "",
+   "answer": "Je ne trouve pas cette information dans la documentation fournie.",
+   "latency_ms": 1675,
+   "usage": {
+    "input_tokens": 1453,
+    "output_tokens": 24
+   }
+  },
+  {
+   "id": "out-02",
+   "category": "unanswerable",
+   "answerable": false,
+   "abstained": true,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": null,
+   "correct": null,
+   "judge_reason": "",
+   "answer": "Je ne trouve pas cette information dans la documentation fournie.",
+   "latency_ms": 2148,
+   "usage": {
+    "input_tokens": 1552,
+    "output_tokens": 24
+   }
+  },
+  {
+   "id": "out-03",
+   "category": "unanswerable",
+   "answerable": false,
+   "abstained": true,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": null,
+   "correct": null,
+   "judge_reason": "",
+   "answer": "Je ne trouve pas cette information dans la documentation fournie.",
+   "latency_ms": 1831,
+   "usage": {
+    "input_tokens": 912,
+    "output_tokens": 24
+   }
+  },
+  {
+   "id": "out-04",
+   "category": "unanswerable",
+   "answerable": false,
+   "abstained": true,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": null,
+   "correct": null,
+   "judge_reason": "",
+   "answer": "Je ne trouve pas cette information dans la documentation fournie.",
+   "latency_ms": 1676,
+   "usage": {
+    "input_tokens": 2522,
+    "output_tokens": 24
+   }
+  }
+ ]
+}

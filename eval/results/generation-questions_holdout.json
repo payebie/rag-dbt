@@ -1,0 +1,285 @@
+{
+ "n": 16,
+ "answered_when_answerable": 0.929,
+ "abstained_when_unanswerable": 1.0,
+ "grounded_rate": 1.0,
+ "cites_gold_source": 0.857,
+ "judge_correct": 1.0,
+ "correct_over_answerable": 0.929,
+ "judge_unreadable": 0,
+ "median_latency_ms": 3368,
+ "rows": [
+  {
+   "id": "h-01",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse reprend l'essentiel de la référence : un avoir diminue le montant dû sur une facture et c'est le seul moyen d'ajuster une facture finalisée sans l'annuler et la recréer ; les détails ajoutés ne la contredisent pas.",
+   "answer": "Dans ce package, un avoir (credit note) est un document qui diminue le montant dû sur une facture [S1]. C'est le seul moyen d'ajuster le montant d'une facture finalisée, en dehors de son annulation et de sa recréation [S1].\n\nIl est représenté par le modèle de staging `stg_stripe__credit_note` [S1], dont l'unicité est testée sur la combinaison `source_relation` et `credit_note_id` [S1].\n\nPrincipales caractéristiques :\n- **Numéro** : `credit_note_number` est un numéro unique qui identifie l'avoir. Il apparaît sur le PDF de l'avoir et sur celui de la facture associée [S2]. Il provient de la colonne `number` de la table source `stripe.credit_note` [S3].\n- **Statut** : `credit_note_status` vaut `issued` ou `void` [S4][S8].\n- **Type** : `credit_note_type` vaut `pre_payment` ou `post_payment` [S6]. Un avoir `pre_payment` a été émis alors que la facture était ouverte, un avoir `post_payment` alors qu'elle était payée [S6].\n- **Montant** : la colonne source `amount` de `stripe.credit_note` est un entier en centimes. Elle représente le montant total de l'avoir, taxe incluse [S5].\n- **Mémo** : la colonne source `memo` contient un texte visible par le client, qui apparaît sur le PDF de l'avoir [S7].\n\nLe modèle expose aussi des colonnes de montants (`credit_note_discount_amount`, `credit_note",
+   "latency_ms": 5990,
+   "usage": {
+    "input_tokens": 1245,
+    "output_tokens": 600
+   }
+  },
+  {
+   "id": "h-02",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse liste exactement les quatre raisons de la référence (duplicate, fraudulent, order_change, product_unsatisfactory) et les détails ajoutés sur les colonnes ne la contredisent pas.",
+   "answer": "Un avoir (credit note) peut être émis pour l'une des raisons suivantes : `duplicate`, `fraudulent`, `order_change` ou `product_unsatisfactory` [S2][S5].\n\n- Dans le modèle de staging, ces valeurs figurent dans la colonne `credit_note_reason` de `stg_stripe__credit_note` [S2].\n- Dans la table source, elles figurent dans la colonne `reason` de `stripe.credit_note` [S5].",
+   "latency_ms": 3222,
+   "usage": {
+    "input_tokens": 1495,
+    "output_tokens": 165
+   }
+  },
+  {
+   "id": "h-03",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique que pre_payment est émis quand la facture est ouverte et post_payment quand elle est déjà payée, ce qui correspond à la référence ; les détails ajoutés ne la contredisent pas.",
+   "answer": "Un avoir (credit note) `pre_payment` est un avoir émis lorsque la facture était ouverte (« open »), alors qu'un avoir `post_payment` est un avoir émis lorsque la facture était déjà payée [S1][S2].\n\nCette distinction correspond à la colonne `credit_note_type` du modèle `stg_stripe__credit_note` [S1], issue de la colonne `type` de la table source `stripe.credit_note` [S2].\n\nAu niveau de la facture, le modèle `stg_stripe__invoice` expose deux totaux distincts :\n- `pre_payment_credit_notes_amount` : montant total de tous les avoirs pre-payment émis pour cette facture [S6][S5].\n- `post_payment_credit_notes_amount` : montant total de tous les avoirs post-payment émis pour cette facture [S7][S4].\n\nCes montants peuvent être exprimés en plus petite unité monétaire (par défaut) ou en unité monétaire principale (divisés par 100), selon la variable `stripe__convert_values` [S6][S7].",
+   "latency_ms": 3683,
+   "usage": {
+    "input_tokens": 1622,
+    "output_tokens": 366
+   }
+  },
+  {
+   "id": "h-04",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse cite bien les trois valeurs de référence (forever, once, repeating) et les détails supplémentaires sur duration_in_months ne contredisent pas la référence.",
+   "answer": "La colonne `duration` indique la durée du coupon. Ses valeurs sont typiquement `\"forever\"`, `\"once\"` ou `\"repeating\"` [S2][S4]. La documentation dit « typiquement », donc la liste n'est pas forcément exhaustive.\n\nSi le coupon ne dure pas indéfiniment, `duration_in_months` donne le nombre de mois pendant lesquels on peut l'appliquer [S1][S3]. Pour un coupon `\"forever\"`, cet attribut vaut null [S1][S3].",
+   "latency_ms": 3442,
+   "usage": {
+    "input_tokens": 983,
+    "output_tokens": 267
+   }
+  },
+  {
+   "id": "h-05",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique que duration_in_months est null pour un coupon permanent, ce qui correspond à la référence, et les détails ajoutés ne la contredisent pas.",
+   "answer": "Pour un coupon « forever » (permanent), l'attribut `duration_in_months` est null [S1][S2].\n\nPour les coupons qui ne durent pas indéfiniment, cette colonne indique la durée en mois pendant laquelle le coupon peut être appliqué [S1][S2].\n\nCes informations concernent la colonne `duration_in_months` du modèle `stg_stripe__coupon` [S1] et de la table source `stripe.coupon` [S2].",
+   "latency_ms": 2532,
+   "usage": {
+    "input_tokens": 1100,
+    "output_tokens": 160
+   }
+  },
+  {
+   "id": "h-06",
+   "category": "definition",
+   "answerable": true,
+   "abstained": true,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": false,
+   "correct": null,
+   "judge_reason": "",
+   "answer": "Je ne trouve pas cette information dans la documentation fournie.",
+   "latency_ms": 3368,
+   "usage": {
+    "input_tokens": 1573,
+    "output_tokens": 281
+   }
+  },
+  {
+   "id": "h-07",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse liste exactement les sept statuts de la référence et les informations additionnelles (colonne status, canceled_at) ne contredisent pas la référence.",
+   "answer": "Un PaymentIntent peut prendre l'un des statuts suivants : `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `requires_capture`, `canceled` ou `succeeded` [S1][S2].\n\nCe sont les valeurs documentées pour la colonne `status` de la table source `stripe.payment_intent` [S1] et du modèle `stg_stripe__payment_intent` [S2].\n\nLorsque le statut est `canceled`, la colonne `canceled_at` est renseignée avec l'heure d'annulation du PaymentIntent [S4][S5].",
+   "latency_ms": 2874,
+   "usage": {
+    "input_tokens": 1058,
+    "output_tokens": 210
+   }
+  },
+  {
+   "id": "h-08",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": false,
+   "correct": true,
+   "judge_reason": "La réponse liste bien credit, debit, prepaid et unknown, conformément à la référence, et les détails supplémentaires ne la contredisent pas.",
+   "answer": "Le financement de carte (« Card funding type ») peut prendre les valeurs `credit`, `debit`, `prepaid` ou `unknown` [S5][S6].\n\nCette même liste de valeurs est documentée pour :\n- la colonne `funding` de la table source `stripe.payment_method_card` [S5] et du modèle `stg_stripe__payment_method_card` [S6] ;\n- la colonne `card_funding` du modèle `stripe__balance_transactions` [S7] ;\n- la colonne `payment_method_funding` du modèle `stripe__balance_transactions` (type de financement de la carte pour le moyen de paiement) [S8].",
+   "latency_ms": 3389,
+   "usage": {
+    "input_tokens": 1116,
+    "output_tokens": 222
+   }
+  },
+  {
+   "id": "h-09",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique que days_until_due est nul quand collection_method=charge_automatically, ce qui correspond à la référence, et les détails ajoutés ne la contredisent pas.",
+   "answer": "`days_until_due` est nul pour les abonnements dont `collection_method=charge_automatically` [S1][S2][S3][S4].\n\nCette colonne indique le nombre de jours dont dispose un client pour payer les factures générées par l'abonnement [S1]. Elle est présente dans `stg_stripe__subscription` [S1], dans `stripe__subscription_details` [S2], ainsi que dans les tables sources `stripe.subscription` [S3] et `stripe.subscription_history` [S4].",
+   "latency_ms": 2795,
+   "usage": {
+    "input_tokens": 1484,
+    "output_tokens": 173
+   }
+  },
+  {
+   "id": "h-10",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique que le client est en défaut de paiement, notamment quand le dernier paiement automatique de la facture a échoué, ce qui correspond à la référence, et les précisions supplémentaires (facture non payée à l'échéance, noms de colonnes) ne la contredisent pas.",
+   "answer": "`is_delinquent` indique si un client est en défaut de paiement. La valeur dépend du mode de facturation de sa dernière facture :\n\n- **Facturation par prélèvement automatique** : le client est délinquant (`true`) si le dernier paiement (« latest charge ») de la facture a échoué [S1][S2][S4].\n- **Facturation par envoi de facture** : le client est délinquant (`true`) si la facture n'est pas payée à sa date d'échéance [S1][S2][S4].\n\nLa définition est la même dans plusieurs endroits :\n- Dans la table source, la colonne s'appelle `delinquent` (`stripe.customer.delinquent`) [S4].\n- Dans le modèle de staging, elle devient `is_delinquent` (`stg_stripe__customer`) [S2].\n- Elle apparaît aussi sous le nom `is_delinquent` dans `stripe__customer_overview` [S1].\n- Elle apparaît sous le nom `customer_is_delinquent` dans `stripe__invoice_details` [S3].",
+   "latency_ms": 4485,
+   "usage": {
+    "input_tokens": 2052,
+    "output_tokens": 497
+   }
+  },
+  {
+   "id": "h-11",
+   "category": "definition",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse indique que subtotal est le total des abonnements, lignes de facture et proratisations avant remise et taxe, ce qui correspond à la référence ; les détails ajoutés ne la contredisent pas.",
+   "answer": "La colonne `subtotal` d'une facture correspond au total de tous les abonnements, lignes de facture (invoice items) et proratisations, avant application de toute remise ou taxe. C'est la définition de la table source `stripe.invoice` [S1] et du modèle `stg_stripe__invoice` [S3].\n\n- Dans `stripe__invoice_details`, `subtotal` est le montant de la facture avant remises et taxes [S4]. Les valeurs sont exprimées par défaut dans la plus petite unité monétaire, ou dans l'unité monétaire principale (divisée par 100), selon la variable `stripe__convert_values` [S4].\n- Dans `stripe__invoice_line_item_details`, la colonne équivalente s'appelle `invoice_subtotal`. Elle a la même définition et la même règle de conversion [S5].\n- Ne la confondez pas avec `stripe.credit_note.subtotal`, qui désigne le montant d'une note de crédit, hors taxes et hors remises au niveau de",
+   "latency_ms": 5205,
+   "usage": {
+    "input_tokens": 2049,
+    "output_tokens": 600
+   }
+  },
+  {
+   "id": "h-12",
+   "category": "grain",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse identifie bien stripe__activity_itemized_2 et précise que chaque ligne est une transaction de solde avec client, paiement/charge, remboursement, frais et facture, conformément à la référence.",
+   "answer": "Le modèle `stripe__activity_itemized_2` (couche `financial_reports`) reproduit le rapport d'activité détaillé de Stripe. Il est modelé d'après le rapport éponyme de Stripe, et chaque enregistrement représente une transaction de solde (`balance transaction`) avec des informations associées sur le client, la charge, le remboursement, les frais et la facture [S7].\n\nCe rapport appartient à la classe des rapports « Activity ». Il présente les paiements en parallèle des frais associés sur la même période, et contient la liste complète des transactions individuelles [S7].\n\nIl est directement construit à partir de `stripe__balance_transactions` [S1].",
+   "latency_ms": 3954,
+   "usage": {
+    "input_tokens": 3687,
+    "output_tokens": 376
+   }
+  },
+  {
+   "id": "h-13",
+   "category": "test",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La réponse cite exactement les quatre colonnes de la référence (source_relation, discount_id, type, type_id) sans rien contredire ni ajouter de fausse affirmation.",
+   "answer": "Dans `stg_stripe__discount`, la combinaison de colonnes `source_relation`, `discount_id`, `type` et `type_id` est testée comme unique, via le test `unique_combination_of_columns` [S1].",
+   "latency_ms": 1966,
+   "usage": {
+    "input_tokens": 1189,
+    "output_tokens": 77
+   }
+  },
+  {
+   "id": "h-14",
+   "category": "lineage",
+   "answerable": true,
+   "abstained": false,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": true,
+   "correct": true,
+   "judge_reason": "La référence est générique (utilisateurs directs du lignage) ; la réponse fournit une liste sourcée de modèles dépendants directs, sans contradiction apparente.",
+   "answer": "Six modèles dépendent directement de `stg_stripe__subscription` [S2] :\n\n- `stripe__balance_transactions` [S2]\n- `stripe__invoice_details` [S2]\n- `stripe__invoice_line_item_details` [S2]\n- `stripe__line_item_enhanced` [S2]\n- `stripe__subscription_details` [S2]\n- `stripe__subscription_item_mrr_report` [S2]",
+   "latency_ms": 2844,
+   "usage": {
+    "input_tokens": 1327,
+    "output_tokens": 147
+   }
+  },
+  {
+   "id": "h-15",
+   "category": "unanswerable",
+   "answerable": false,
+   "abstained": true,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": null,
+   "correct": null,
+   "judge_reason": "",
+   "answer": "Je ne trouve pas cette information dans la documentation fournie.",
+   "latency_ms": 2132,
+   "usage": {
+    "input_tokens": 1545,
+    "output_tokens": 24
+   }
+  },
+  {
+   "id": "h-16",
+   "category": "unanswerable",
+   "answerable": false,
+   "abstained": true,
+   "grounded": true,
+   "invalid_citations": [],
+   "cites_gold": null,
+   "correct": null,
+   "judge_reason": "",
+   "answer": "Je ne trouve pas cette information dans la documentation fournie.",
+   "latency_ms": 1529,
+   "usage": {
+    "input_tokens": 1174,
+    "output_tokens": 24
+   }
+  }
+ ]
+}

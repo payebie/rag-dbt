@@ -40,7 +40,7 @@
     "top3": [
      "source_column:stripe.credit_note.type",
      "column:stg_stripe__credit_note.credit_note_type",
-     "source_column:stripe.invoice.post_payment_credit_notes_amount"
+     "source_column:stripe.invoice.pre_payment_credit_notes_amount"
     ]
    },
    {
@@ -260,8 +260,8 @@
     "category": "definition",
     "rank": 1,
     "top3": [
-     "column:stg_stripe__customer.is_delinquent",
      "column:stripe__customer_overview.is_delinquent",
+     "column:stg_stripe__customer.is_delinquent",
      "source_column:stripe.customer.delinquent"
     ]
    },
@@ -280,8 +280,8 @@
     "category": "grain",
     "rank": null,
     "top3": [
-     "lineage:stripe__activity_itemized_2",
      "lineage:stripe__payout_itemized_3",
+     "lineage:stripe__activity_itemized_2",
      "lineage:stripe__customer_overview"
     ]
    },
@@ -412,8 +412,8 @@
     "category": "definition",
     "rank": 1,
     "top3": [
-     "column:stg_stripe__customer.is_delinquent",
      "column:stripe__customer_overview.is_delinquent",
+     "column:stg_stripe__customer.is_delinquent",
      "source_column:stripe.customer.delinquent"
     ]
    },
@@ -432,8 +432,8 @@
     "category": "grain",
     "rank": null,
     "top3": [
-     "lineage:stripe__activity_itemized_2",
      "lineage:stripe__payout_itemized_3",
+     "lineage:stripe__activity_itemized_2",
      "lineage:stripe__customer_overview"
     ]
    },
@@ -568,8 +568,8 @@
     "category": "definition",
     "rank": 1,
     "top3": [
-     "column:stg_stripe__customer.is_delinquent",
      "column:stripe__customer_overview.is_delinquent",
+     "column:stg_stripe__customer.is_delinquent",
      "source_column:stripe.customer.delinquent"
     ]
    },
@@ -588,8 +588,8 @@
     "category": "grain",
     "rank": null,
     "top3": [
-     "lineage:stripe__activity_itemized_2",
      "lineage:stripe__payout_itemized_3",
+     "lineage:stripe__activity_itemized_2",
      "lineage:stripe__customer_overview"
     ]
    },
@@ -611,6 +611,474 @@
      "lineage:stg_stripe__subscription",
      "model:stg_stripe__subscription",
      "column:stg_stripe__subscription.billing"
+    ]
+   }
+  ]
+ },
+ "Embeddings e5 seuls": {
+  "n": 14,
+  "hit@1": 0.429,
+  "hit@3": 0.571,
+  "hit@5": 0.643,
+  "hit@8": 0.786,
+  "mrr@10": 0.54,
+  "hit@5_by_category": {
+   "definition": 0.727,
+   "grain": 0.0,
+   "test": 1.0,
+   "lineage": 0.0
+  },
+  "per_question": [
+   {
+    "id": "h-01",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "model:stg_stripe__credit_note",
+     "column:stg_stripe__credit_note.credit_note_amount",
+     "source_column:stripe.credit_note.amount"
+    ]
+   },
+   {
+    "id": "h-02",
+    "category": "definition",
+    "rank": null,
+    "top3": [
+     "column:stripe__line_item_enhanced.payment_id",
+     "column:stripe__balance_transactions.latest_dispute_amount_warning_under_review",
+     "column:stripe__line_item_enhanced.subscription_period_ended_at"
+    ]
+   },
+   {
+    "id": "h-03",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__credit_note.credit_note_type",
+     "model:stg_stripe__invoice",
+     "source_column:stripe.credit_note.type"
+    ]
+   },
+   {
+    "id": "h-04",
+    "category": "definition",
+    "rank": 7,
+    "top3": [
+     "column:stg_stripe__coupon.duration_in_months",
+     "column:stg_stripe__discount.end_at",
+     "source_column:stripe.coupon.duration_in_months"
+    ]
+   },
+   {
+    "id": "h-05",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__coupon.duration_in_months",
+     "source_column:stripe.coupon.duration_in_months",
+     "column:stg_stripe__coupon.duration"
+    ]
+   },
+   {
+    "id": "h-06",
+    "category": "definition",
+    "rank": null,
+    "top3": [
+     "source_column:stripe.fee.balance_transaction_id",
+     "source_column:stripe.balance_transaction.fee",
+     "source_column:stripe.balance_transaction.type"
+    ]
+   },
+   {
+    "id": "h-07",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__payment_intent.status",
+     "column:stg_stripe__payment_intent.application",
+     "source_column:stripe.payment_intent.status"
+    ]
+   },
+   {
+    "id": "h-08",
+    "category": "definition",
+    "rank": 4,
+    "top3": [
+     "column:stg_stripe__payment_method_card.funding",
+     "column:stripe__balance_transactions.card_funding",
+     "source_column:stripe.payment_method_card.funding"
+    ]
+   },
+   {
+    "id": "h-09",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__subscription_details.days_until_due",
+     "column:stg_stripe__subscription.days_until_due",
+     "source_column:stripe.subscription.days_until_due"
+    ]
+   },
+   {
+    "id": "h-10",
+    "category": "definition",
+    "rank": 2,
+    "top3": [
+     "column:stripe__invoice_details.customer_is_delinquent",
+     "column:stripe__customer_overview.is_delinquent",
+     "column:stg_stripe__customer.is_delinquent"
+    ]
+   },
+   {
+    "id": "h-11",
+    "category": "definition",
+    "rank": 2,
+    "top3": [
+     "source_column:stripe.credit_note.subtotal",
+     "source_column:stripe.invoice.subtotal",
+     "column:stripe__invoice_details.subtotal"
+    ]
+   },
+   {
+    "id": "h-12",
+    "category": "grain",
+    "rank": 6,
+    "top3": [
+     "model:stripe__payout_itemized_3",
+     "column:stripe__balance_transactions.balance_transaction_reporting_category",
+     "column:stripe__daily_overview.total_daily_adjustments_count"
+    ]
+   },
+   {
+    "id": "h-13",
+    "category": "test",
+    "rank": 1,
+    "top3": [
+     "model:stg_stripe__discount",
+     "model:stg_stripe__subscription_discount",
+     "column:stg_stripe__discount.type"
+    ]
+   },
+   {
+    "id": "h-14",
+    "category": "lineage",
+    "rank": null,
+    "top3": [
+     "column:stg_stripe__subscription.customer_id",
+     "column:stg_stripe__invoice.subscription_id",
+     "column:stg_stripe__invoice.subscription_id"
+    ]
+   }
+  ]
+ },
+ "Hybride BM25 + e5 + identifiants + glossaire": {
+  "n": 14,
+  "hit@1": 0.571,
+  "hit@3": 0.714,
+  "hit@5": 0.714,
+  "hit@8": 0.857,
+  "mrr@10": 0.669,
+  "hit@5_by_category": {
+   "definition": 0.818,
+   "grain": 0.0,
+   "test": 1.0,
+   "lineage": 0.0
+  },
+  "per_question": [
+   {
+    "id": "h-01",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "model:stg_stripe__credit_note",
+     "column:stg_stripe__credit_note.credit_note_status",
+     "column:stg_stripe__credit_note.credit_note_number"
+    ]
+   },
+   {
+    "id": "h-02",
+    "category": "definition",
+    "rank": 2,
+    "top3": [
+     "column:stg_stripe__dispute.dispute_reason",
+     "column:stg_stripe__credit_note.credit_note_reason",
+     "source_column:stripe.credit_note.reason"
+    ]
+   },
+   {
+    "id": "h-03",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__credit_note.credit_note_type",
+     "source_column:stripe.credit_note.type",
+     "model:stg_stripe__invoice"
+    ]
+   },
+   {
+    "id": "h-04",
+    "category": "definition",
+    "rank": 2,
+    "top3": [
+     "source_column:stripe.coupon.duration_in_months",
+     "source_column:stripe.coupon.duration",
+     "column:stg_stripe__coupon.duration_in_months"
+    ]
+   },
+   {
+    "id": "h-05",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__coupon.duration_in_months",
+     "source_column:stripe.coupon.duration_in_months",
+     "column:stg_stripe__coupon.duration"
+    ]
+   },
+   {
+    "id": "h-06",
+    "category": "definition",
+    "rank": 10,
+    "top3": [
+     "source_column:stripe.balance_transaction.type",
+     "column:stripe__balance_transactions.balance_transaction_type",
+     "column:stg_stripe__balance_transaction.type"
+    ]
+   },
+   {
+    "id": "h-07",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__payment_intent.status",
+     "source_column:stripe.payment_intent.status",
+     "column:stg_stripe__payment_intent.application"
+    ]
+   },
+   {
+    "id": "h-08",
+    "category": "definition",
+    "rank": null,
+    "top3": [
+     "source_column:stripe.payment_method_card.type",
+     "column:stg_stripe__payment_method_card.type",
+     "column:stg_stripe__payment_method_card.wallet_type"
+    ]
+   },
+   {
+    "id": "h-09",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__subscription.days_until_due",
+     "column:stripe__subscription_details.days_until_due",
+     "source_column:stripe.subscription.days_until_due"
+    ]
+   },
+   {
+    "id": "h-10",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__customer_overview.is_delinquent",
+     "column:stg_stripe__customer.is_delinquent",
+     "column:stripe__invoice_details.customer_is_delinquent"
+    ]
+   },
+   {
+    "id": "h-11",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "source_column:stripe.invoice.subtotal",
+     "source_column:stripe.credit_note.subtotal",
+     "column:stripe__invoice_details.subtotal"
+    ]
+   },
+   {
+    "id": "h-12",
+    "category": "grain",
+    "rank": 7,
+    "top3": [
+     "lineage:stripe__activity_itemized_2",
+     "lineage:stripe__customer_overview",
+     "lineage:stripe__balance_change_from_activity_itemized_3"
+    ]
+   },
+   {
+    "id": "h-13",
+    "category": "test",
+    "rank": 1,
+    "top3": [
+     "model:stg_stripe__discount",
+     "lineage:stg_stripe__discount",
+     "column:stg_stripe__discount.type"
+    ]
+   },
+   {
+    "id": "h-14",
+    "category": "lineage",
+    "rank": 8,
+    "top3": [
+     "model:stg_stripe__subscription",
+     "column:stg_stripe__subscription.customer_id",
+     "column:stg_stripe__subscription.subscription_id"
+    ]
+   }
+  ]
+ },
+ "+ réécriture Claude": {
+  "n": 14,
+  "hit@1": 0.643,
+  "hit@3": 0.786,
+  "hit@5": 0.786,
+  "hit@8": 0.857,
+  "mrr@10": 0.732,
+  "hit@5_by_category": {
+   "definition": 0.818,
+   "grain": 0.0,
+   "test": 1.0,
+   "lineage": 1.0
+  },
+  "per_question": [
+   {
+    "id": "h-01",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "model:stg_stripe__credit_note",
+     "source_column:stripe.credit_note.memo",
+     "column:stg_stripe__credit_note.credit_note_number"
+    ]
+   },
+   {
+    "id": "h-02",
+    "category": "definition",
+    "rank": 2,
+    "top3": [
+     "column:stg_stripe__dispute.dispute_reason",
+     "column:stg_stripe__credit_note.credit_note_reason",
+     "source_column:stripe.dispute.reason"
+    ]
+   },
+   {
+    "id": "h-03",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__credit_note.credit_note_type",
+     "source_column:stripe.credit_note.type",
+     "model:stg_stripe__invoice"
+    ]
+   },
+   {
+    "id": "h-04",
+    "category": "definition",
+    "rank": 2,
+    "top3": [
+     "source_column:stripe.coupon.duration_in_months",
+     "source_column:stripe.coupon.duration",
+     "column:stg_stripe__coupon.duration_in_months"
+    ]
+   },
+   {
+    "id": "h-05",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__coupon.duration_in_months",
+     "source_column:stripe.coupon.duration_in_months",
+     "column:stg_stripe__coupon.duration"
+    ]
+   },
+   {
+    "id": "h-06",
+    "category": "definition",
+    "rank": 9,
+    "top3": [
+     "column:stripe__balance_transactions.balance_transaction_type",
+     "source_column:stripe.balance_transaction.type",
+     "column:stg_stripe__balance_transaction.type"
+    ]
+   },
+   {
+    "id": "h-07",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "source_column:stripe.payment_intent.status",
+     "column:stg_stripe__payment_intent.status",
+     "source_column:stripe.payment_intent.canceled_at"
+    ]
+   },
+   {
+    "id": "h-08",
+    "category": "definition",
+    "rank": null,
+    "top3": [
+     "column:stripe__balance_transactions.card_funding",
+     "column:stripe__activity_itemized_2.card_funding",
+     "column:stripe__balance_change_from_activity_itemized_3.card_funding"
+    ]
+   },
+   {
+    "id": "h-09",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stg_stripe__subscription.days_until_due",
+     "column:stripe__subscription_details.days_until_due",
+     "source_column:stripe.subscription.days_until_due"
+    ]
+   },
+   {
+    "id": "h-10",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "column:stripe__customer_overview.is_delinquent",
+     "column:stg_stripe__customer.is_delinquent",
+     "column:stripe__invoice_details.customer_is_delinquent"
+    ]
+   },
+   {
+    "id": "h-11",
+    "category": "definition",
+    "rank": 1,
+    "top3": [
+     "source_column:stripe.invoice.subtotal",
+     "source_column:stripe.credit_note.subtotal",
+     "column:stg_stripe__invoice.subtotal"
+    ]
+   },
+   {
+    "id": "h-12",
+    "category": "grain",
+    "rank": 7,
+    "top3": [
+     "lineage:stripe__activity_itemized_2",
+     "lineage:stripe__customer_overview",
+     "lineage:stripe__balance_change_from_activity_itemized_3"
+    ]
+   },
+   {
+    "id": "h-13",
+    "category": "test",
+    "rank": 1,
+    "top3": [
+     "model:stg_stripe__discount",
+     "lineage:stg_stripe__discount",
+     "column:stg_stripe__discount.type"
+    ]
+   },
+   {
+    "id": "h-14",
+    "category": "lineage",
+    "rank": 1,
+    "top3": [
+     "lineage:stg_stripe__subscription",
+     "model:stg_stripe__subscription",
+     "column:stg_stripe__subscription.metadata"
     ]
    }
   ]
