@@ -109,13 +109,13 @@ def cmd_eval_retrieval(a):
     rewrites = None
     if a.rewrite:
         cache = RESULTS / "rewrites.json"
-        rewrites = json.loads(cache.read_text()) if cache.exists() else {}
+        rewrites = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
         from .llm import rewrite
         for q in questions:
             if q.answerable and q.id not in rewrites:
                 rewrites[q.id] = rewrite(llm, q.question_fr, P.REWRITE_MODEL)
         RESULTS.mkdir(parents=True, exist_ok=True)
-        cache.write_text(json.dumps(rewrites, ensure_ascii=False, indent=1))
+        cache.write_text(json.dumps(rewrites, ensure_ascii=False, indent=1), encoding="utf-8")
         configs.append(("+ réécriture Claude", "fr", "hybrid" if emb else "bm25", True, True, True))
     rows, full = [], {}
     for name, lang, mode, ent, glo, rw in configs:
@@ -125,9 +125,9 @@ def cmd_eval_retrieval(a):
         rows.append({"Configuration": name, "Hit@1": m["hit@1"], "Hit@3": m["hit@3"], "Hit@5": m["hit@5"], "MRR@10": m["mrr@10"]})
     tag = Path(a.questions).stem
     RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / f"retrieval-{tag}.json").write_text(json.dumps(full, ensure_ascii=False, indent=1))
+    (RESULTS / f"retrieval-{tag}.json").write_text(json.dumps(full, ensure_ascii=False, indent=1), encoding="utf-8")
     md = _table(rows, ["Configuration", "Hit@1", "Hit@3", "Hit@5", "MRR@10"])
-    (RESULTS / f"retrieval-{tag}.md").write_text(md)
+    (RESULTS / f"retrieval-{tag}.md").write_text(md, encoding="utf-8")
     print(f"{sum(q.answerable for q in questions)} questions avec réponse ({a.questions})\n")
     print(md)
 
@@ -140,13 +140,17 @@ def cmd_eval_generation(a):
     m = generation_metrics(pipe, load_questions(a.questions), judge_client=llm, judge_model=P.ANSWER_MODEL)
     tag = Path(a.questions).stem
     RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / f"generation-{tag}.json").write_text(json.dumps(m, ensure_ascii=False, indent=1))
+    (RESULTS / f"generation-{tag}.json").write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
     summary = {k: v for k, v in m.items() if k != "rows"}
-    (RESULTS / f"generation-{tag}.md").write_text(_table([summary], list(summary)))
+    (RESULTS / f"generation-{tag}.md").write_text(_table([summary], list(summary)), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 
 def main(argv=None):
+    # Console Windows en cp1252 : forcer l'UTF-8 pour les accents et les flèches des tableaux
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(prog="ragdbt", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("fetch").set_defaults(fn=cmd_fetch)
