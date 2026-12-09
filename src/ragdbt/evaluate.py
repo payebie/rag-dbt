@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import fnmatch
 import json
+import re
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -17,7 +18,8 @@ from .llm import LLMClient
 from .retrieval import Retriever
 
 JUDGE_SYSTEM = """Tu évalues la réponse d'un assistant de documentation. Compare-la à la réponse de référence.
-Réponds uniquement par un JSON : {"correct": true|false, "raison": "<une phrase>"}.
+Réponds uniquement par un objet JSON sur une seule ligne, sans bloc de code ni texte autour :
+{"correct": true|false, "raison": "<une phrase courte>"}.
 "correct" est true si la réponse contient l'information essentielle de la référence, sans la contredire ni ajouter
 d'affirmation fausse. Une formulation différente ou plus détaillée reste correcte."""
 
@@ -71,14 +73,59 @@ def retrieval_metrics(retriever: Retriever, questions: list[Question], lang: str
             "hit@5_by_category": {c: round(sum(v) / len(v), 3) for c, v in by_cat.items()}, "per_question": per_q}
 
 
-def judge(client: LLMClient, model: str, question: str, reference: str, answer_text: str) -> tuple[bool, str]:
+def parse_verdict(text: str) -> tuple[bool | None, str]:
+    """Lit le verdict du juge. Tolère un JSON tronqué ou entouré de texte ; None si aucun verdict lisible."""
+    text = (text or "").strip()
+    if "{" in text and "}" in text:
+        try:
+            data = json.loads(text[text.index("{"): text.rindex("}") + 1])
+            return bool(data.get("correct")), str(data.get("raison", ""))
+        except ValueError:
+            pass
+    m = re.search(r'"correct"\s*:\s*(true|false)', text)
+    if m:
+        reason = re.search(r'"raison"\s*:\s*"([^"]*)', text)
+        return m.group(1) == "true", reason.group(1) if reason else ""
+    return None, f"verdict illisible : {text[:80]!r}"
+
+
+def judge(client: LLMClient, model: str, question: str, reference: str, answer_text: str) -> tuple[bool | None, str]:
     user = f"Question : {question}\nRéférence : {reference}\nRéponse évaluée : {answer_text}"
-    text, _ = client.complete(JUDGE_SYSTEM, user, 150, model)
-    try:
-        data = json.loads(text[text.index("{"): text.rindex("}") + 1])
-        return bool(data.get("correct")), str(data.get("raison", ""))
-    except ValueError:
-        return False, f"réponse du juge illisible : {text[:80]}"
+    text, _ = client.complete(JUDGE_SYSTEM, user, 1024, model)
+    return parse_verdict(text)
+
+
+def summarize(rows: list[dict]) -> dict:
+    """Métriques de génération. Un verdict illisible n'est compté ni juste ni faux : il est signalé à part."""
+    ans = [r for r in rows if r["answerable"]]
+    out = [r for r in rows if not r["answerable"]]
+    given = [r for r in ans if not r["abstained"]]
+    judged = [r for r in given if r["correct"] is not None]
+    correct = sum(bool(r["correct"]) for r in judged)
+    return {
+        "n": len(rows),
+        "answered_when_answerable": round(len(given) / len(ans), 3),
+        "abstained_when_unanswerable": round(sum(r["abstained"] for r in out) / len(out), 3) if out else None,
+        "grounded_rate": round(sum(r["grounded"] for r in rows) / len(rows), 3),
+        "cites_gold_source": round(sum(bool(r["cites_gold"]) for r in ans) / len(ans), 3),
+        "judge_correct": round(correct / len(judged), 3) if judged else None,
+        "correct_over_answerable": round(correct / len(ans), 3) if judged else None,
+        "judge_unreadable": len(given) - len(judged),
+        "median_latency_ms": sorted(r["latency_ms"] for r in rows)[len(rows) // 2],
+    }
+
+
+def rejudge(path: str | Path, questions: list[Question], client: LLMClient, model: str) -> dict:
+    """Relance uniquement le juge sur des réponses déjà enregistrées (sans régénérer les réponses)."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    refs = {q.id: q for q in questions}
+    for r in data["rows"]:
+        if r["answerable"] and not r["abstained"]:
+            q = refs[r["id"]]
+            r["correct"], r["judge_reason"] = judge(client, model, q.question_fr, q.reference, r["answer"])
+    data = {**summarize(data["rows"]), "rows": data["rows"]}
+    Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    return data
 
 
 def generation_metrics(pipeline, questions: list[Question], judge_client: LLMClient | None = None,
@@ -97,16 +144,4 @@ def generation_metrics(pipeline, questions: list[Question], judge_client: LLMCli
                      "correct": correct, "judge_reason": reason, "answer": a.text, "latency_ms": res.latency_ms,
                      "usage": a.usage})
         time.sleep(0.2)
-    ans = [r for r in rows if r["answerable"]]
-    out = [r for r in rows if not r["answerable"]]
-    judged = [r for r in ans if r["correct"] is not None]
-    return {
-        "n": len(rows),
-        "answered_when_answerable": round(sum(not r["abstained"] for r in ans) / len(ans), 3),
-        "abstained_when_unanswerable": round(sum(r["abstained"] for r in out) / len(out), 3) if out else None,
-        "grounded_rate": round(sum(r["grounded"] for r in rows) / len(rows), 3),
-        "cites_gold_source": round(sum(bool(r["cites_gold"]) for r in ans) / len(ans), 3),
-        "judge_correct": round(sum(r["correct"] for r in judged) / len(judged), 3) if judged else None,
-        "median_latency_ms": sorted(r["latency_ms"] for r in rows)[len(rows) // 2],
-        "rows": rows,
-    }
+    return {**summarize(rows), "rows": rows}

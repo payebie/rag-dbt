@@ -6,6 +6,7 @@
   lineage MODEL    affiche le lignage amont / aval calculé à partir du graphe
   eval-retrieval   mesure la recherche (sans clé ; --dense et --rewrite pour les variantes avancées)
   eval-generation  mesure les réponses de bout en bout (nécessite ANTHROPIC_API_KEY)
+  rejudge          relance seulement le juge sur les réponses enregistrées
 """
 from __future__ import annotations
 
@@ -17,7 +18,7 @@ from pathlib import Path
 
 from . import pipeline as P
 from .chunks import load_chunks
-from .evaluate import check_gold, generation_metrics, load_questions, retrieval_metrics
+from .evaluate import check_gold, generation_metrics, load_questions, rejudge, retrieval_metrics
 from .lineage import Lineage
 from .parsing import load_project
 from .retrieval import Retriever
@@ -146,6 +147,16 @@ def cmd_eval_generation(a):
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 
+def cmd_rejudge(a):
+    llm = _llm()
+    tag = Path(a.questions).stem
+    path = RESULTS / f"generation-{tag}.json"
+    m = rejudge(path, load_questions(a.questions), llm, P.ANSWER_MODEL)
+    summary = {k: v for k, v in m.items() if k != "rows"}
+    (RESULTS / f"generation-{tag}.md").write_text(_table([summary], list(summary)), encoding="utf-8")
+    print(json.dumps(summary, ensure_ascii=False, indent=1))
+
+
 def main(argv=None):
     # Console Windows en cp1252 : forcer l'UTF-8 pour les accents et les flèches des tableaux
     for stream in (sys.stdout, sys.stderr):
@@ -163,6 +174,8 @@ def main(argv=None):
     p = sub.add_parser("eval-generation"); p.add_argument("--questions", default="eval/questions.yaml")
     p.add_argument("-k", type=int, default=8); p.add_argument("--dense", action="store_true")
     p.add_argument("--no-rewrite", action="store_true"); p.set_defaults(fn=cmd_eval_generation)
+    p = sub.add_parser("rejudge", help="relance le juge sur les réponses déjà enregistrées")
+    p.add_argument("--questions", default="eval/questions.yaml"); p.set_defaults(fn=cmd_rejudge)
     a = ap.parse_args(argv)
     a.fn(a)
 
