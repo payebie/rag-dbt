@@ -51,12 +51,18 @@ def _embedder(enabled: bool):
 
 
 def _llm():
+    """Vérifie la clé avant tout traitement long (calcul des embeddings, évaluation)."""
+    import os
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        sys.exit("ANTHROPIC_API_KEY n'est pas définie dans ce terminal.\n"
+                 "PowerShell : $env:ANTHROPIC_API_KEY = \"sk-ant-...\"    Bash : export ANTHROPIC_API_KEY=sk-ant-...")
     from .llm import AnthropicClient
     return AnthropicClient()
 
 
 def cmd_ask(a):
-    pipe = P.RagPipeline.from_disk(llm=_llm(), embedder=_embedder(a.dense), mode="hybrid" if a.dense else "bm25",
+    llm = _llm()
+    pipe = P.RagPipeline.from_disk(llm=llm, embedder=_embedder(a.dense), mode="hybrid" if a.dense else "bm25",
                                    k=a.k, log_path="logs/queries.jsonl")
     res = pipe.ask(a.question)
     print(res.answer.text, "\n")
@@ -90,6 +96,7 @@ def cmd_eval_retrieval(a):
     errors = check_gold(questions, chunks)
     if errors:
         sys.exit("Annotations sans chunk correspondant :\n" + "\n".join(errors))
+    llm = _llm() if a.rewrite else None      # échoue tout de suite si la clé manque
     emb = _embedder(a.dense)
     retriever = Retriever(chunks, emb)
     configs = [("BM25, question en anglais", "en", "bm25", False, False, False),
@@ -101,7 +108,7 @@ def cmd_eval_retrieval(a):
                     ("Hybride BM25 + e5 + identifiants + glossaire", "fr", "hybrid", True, True, False)]
     rewrites = None
     if a.rewrite:
-        llm, cache = _llm(), RESULTS / "rewrites.json"
+        cache = RESULTS / "rewrites.json"
         rewrites = json.loads(cache.read_text()) if cache.exists() else {}
         from .llm import rewrite
         for q in questions:
